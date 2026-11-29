@@ -44,6 +44,9 @@ MONEY = re.compile(
     re.I)  # --public: money, with or without a sign. Dates, counts and the "Profit ·" label pass.
 MONEY_ROW = re.compile(r"^\s*\|[^|]*\b(?:revenue|income|profit|turnover|MRR|ARR|money in|fees)\b[^|]*\|(.*)$", re.I)
 AMOUNT_RE = re.compile(AMOUNT)
+# Command names that don't belong in a Metrics table cell; the commands themselves go in scripts/metrics.sh.
+TABLE_COMMANDS = ("awk", "grep", "sed", "python", "python3", "curl", "psql")
+TABLE_COMMAND = re.compile(r"\b(?:" + "|".join(TABLE_COMMANDS) + r")\b")
 DATE = re.compile(r"\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b(?:\s+\d{4})?|\b(?:19|20)\d{2}\b", re.I)
 
 
@@ -177,7 +180,7 @@ def main():
             problems.append(f'open question not addressed to a person ("- **For <who>:** ..."): {line[:60]}')
 
     for n, line in enumerate(strip(raw).splitlines(), 1):
-        if line.startswith("|") and re.search(r"\b(awk|grep|sed|python3?|curl|psql)\b", line):
+        if line.startswith("|") and TABLE_COMMAND.search(line):
             problems.append(f"line {n}: a command in a table; put commands in scripts/metrics.sh")
         if line.startswith("|") and not re.match(r"\|\s*-", line):
             for cell in line.strip("|").split("|"):
