@@ -1,5 +1,5 @@
 {
-  "name": "business-of-agents",
+  "name": "business-of-agents-by-annsa",
   "version": "0.1.0",
   "description": "Skills for running a business with AI agents. Each one reads your real data and writes one section of BUSINESS.md, the file every person and agent on the team reads first.",
   "author": { "name": "Annsa", "url": "https://annsa.ai" },

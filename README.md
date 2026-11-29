@@ -24,8 +24,14 @@ reads it first.
 In Claude Code, add the skills:
 
 ```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
+```
+
+On an older Claude Code, use two lines instead:
+
+```
 /plugin marketplace add annsa-ai/business-of-agents
-/plugin install business-of-agents
+/plugin install business-of-agents-by-annsa
 ```
 
 Then say: **"set up my business for agents"**.
