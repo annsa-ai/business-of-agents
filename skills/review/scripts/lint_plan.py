@@ -109,7 +109,7 @@ def main():
         print(f"lint_plan.py: cannot read {path}: {getattr(err, 'strerror', None) or 'not valid UTF-8 text'}")
         return 2
     if forced:
-        public, why = forced == "public", "--" + forced
+        public, why = forced == "public", ("--public" if forced == "public" else "--internal")
     else:
         vis, why = repo_visibility(path)
         public = vis == "public"
