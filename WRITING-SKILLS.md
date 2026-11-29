@@ -4,8 +4,7 @@ For anyone adding or changing a skill. What BUSINESS.md should look like is
 in [docs/how-business-md-works.md](docs/how-business-md-works.md); this file is
 how the skills themselves are written. In the skills, `<skills folder>`
 means the folder the skills are installed in (the one holding `business/`,
-`review/` and the rest). `scripts/check_skills.py` checks
-every skill against it.
+`review/` and the rest).
 
 ## The parts of a SKILL.md
 
@@ -75,7 +74,6 @@ last three by eye:
 ## Checks to run
 
 ```
-python3 scripts/check_skills.py
 python3 skills/review/scripts/lint_plan.py plans/examples/tidewater/BUSINESS.md
 python3 skills/business-page/scripts/business_page.py plans/examples/tidewater/BUSINESS.md /tmp/page.html
 ```
