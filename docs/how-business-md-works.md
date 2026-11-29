@@ -88,7 +88,7 @@ The reader is the busiest person on the team, or an agent about to act.
 BUSINESS.md is shared with everyone who has the repo. The lint
 (`lint_plan.py`) says whether the repo looks public: a LICENSE file or GitHub
 saying PUBLIC means public, and when it can't tell, it treats the repo as
-public. `--private` overrides it.
+public. `--internal` overrides it.
 
 - Never: keys, passwords, customer names next to money, personal data.
 - Public repo: no revenue, customer counts or prices that aren't on the

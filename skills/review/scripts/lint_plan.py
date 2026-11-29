@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a BUSINESS.md against "How BUSINESS.md reads" in docs/how-business-md-works.md.
 
-    python3 lint_plan.py [--public | --private] BUSINESS.md
+    python3 lint_plan.py [--public | --internal] BUSINESS.md
 
 Prints whether the repo looks public, then one line per problem; exits 1 if there are any.
 
@@ -87,7 +87,7 @@ def repo_visibility(path):
             return "public", "gh says PUBLIC"
     except (OSError, subprocess.TimeoutExpired):
         pass
-    return "public", "can't tell, so treated as public (pass --private if it isn't)"
+    return "public", "can't tell, so treated as public (pass --internal if it isn't)"
 
 
 def strip(text):
@@ -97,8 +97,8 @@ def strip(text):
 
 def main():
     args = sys.argv[1:]
-    forced = "public" if "--public" in args else "private" if "--private" in args else None
-    args = [a for a in args if a not in ("--public", "--private")]
+    forced = "public" if "--public" in args else "private" if "--internal" in args else None
+    args = [a for a in args if a not in ("--public", "--internal")]
     if len(args) != 1 or args[0].startswith("-"):
         print(__doc__)
         return 2
