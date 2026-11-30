@@ -27,7 +27,7 @@ Highest first:
    A dated doc with no named decider sits here too, but can only suggest:
    record the question with its version as your suggestion.
 4. **Copies.** The website, README, decks, listings, docs pages, rule files
-   (AGENTS.md, CLAUDE.md, Cursor rules), agent memory and notes. These carry
+   (AGENTS.md, CLAUDE.md, Cursor rules), agents' notes in the repo. These carry
    a decision; they don't make one. A copy that disagrees with a higher source
    is stale.
 5. **Data.** Invoices, exports and CSVs show what is really charged or

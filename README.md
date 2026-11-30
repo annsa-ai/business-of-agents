@@ -100,11 +100,12 @@ the safest option and keep going.
 
 ## Good to know
 
-- **What it reads:** your repo and files. With your yes, it also reads your
-  agents' past Claude Code and Codex sessions saved on the computer it runs on.
-  Cloud agents and Cursor don't leave sessions it can read, so paste a week of
-  your agents' questions instead. Context cleanup, with your yes, also reads
-  folders you name (your agents' memory, a docs folder) and shared docs your
+- **What it reads:** your repo, its history and files. It never reads your
+  agents' chat history or memory. Ask Less finds repeated questions in your
+  rule files, commits, reviews and notes, and in `.business/asks.md`, where
+  agents log what they ask you from now on. With your yes, it also reads GitHub
+  reviews and issues. Context cleanup, with your yes, also reads
+  folders you name (a docs folder) and shared docs your
   agent can reach, such as a drive or a wiki. It only reads them; it never
   changes them. The skills are instructions only, with no code of their own.
   To check whether your repo is public, your agent may ask GitHub once
@@ -119,9 +120,7 @@ the safest option and keep going.
   adds `.business/` to .gitignore for its working files, and may add
   `scripts/metrics.sh` to refresh your numbers. To undo, delete BUSINESS.md, BUSINESS-archive.md, `.business/` and
   `scripts/metrics.sh`, then remove the added lines from those agent files and the
-  one line from .gitignore. Ask Less keeps its notes in `~/.ask-less/` on your computer, outside your
-  repo, in a private run too. It offers to delete them when it's done; to
-  remove them yourself, delete that folder.
+  one line from .gitignore.
   It changes no other file without your yes.
 - **Keep it private:** say "keep it off the repo" and it writes everything to a
   folder you choose instead, and changes nothing in your repo.
@@ -131,11 +130,12 @@ the safest option and keep going.
 The Business of Agents is instructions for your agent. It has no server and
 sends nothing to Annsa.
 
-- **What it reads:** your repo and files, and, with your yes, your agents' past
-  sessions and folders you name.
+- **What it reads:** your repo, its history and files, and, with your yes,
+  GitHub reviews and issues and folders you name. Never your agents' chat
+  history or memory.
 - **What it stores, on your own machine only:** BUSINESS.md and the working
-  files in `.business/`. Ask Less keeps the questions it finds in
-  `~/.ask-less/`, with emails, phone numbers and keys removed. Delete them any
+  files in `.business/`, including `.business/asks.md`, the questions your
+  agents log, with emails, phone numbers and keys removed. Delete them any
   time.
 - **What leaves your machine:** what your agent sends to its own model, as
   always, and one optional `gh repo view` to GitHub to check whether your repo
@@ -143,7 +143,7 @@ sends nothing to Annsa.
 - Before saving BUSINESS.md, the agent does a privacy pass, and in a public
   repo it keeps revenue, customer counts and personal details out.
 
-Annsa's own privacy policy: [annsa.ai/privacy](https://annsa.ai/privacy).
+Annsa's own privacy policy: [annsa.ai/privacy](https://annsa.ai/privacy?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=privacy).
 
 ## Who's behind it
 

@@ -142,7 +142,7 @@ Nothing in those files changes without a yes.
   wrong.
 
 - **Read what agents were already told.** AGENTS.md, CLAUDE.md, Cursor and
-  Copilot rules, and (with a yes) the agents' memory files and past sessions.
+  Copilot rules, and the history of those files.
   Founders write most of their rules there without calling them rules.
 - **Read where the business already runs first.** If the business plans in a
   tool an agent can read (a project board, a tracker, shared docs), read it

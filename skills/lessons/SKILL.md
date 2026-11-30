@@ -47,7 +47,7 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
    - Read the diff of every revert and hotfix (`git show --stat <hash>`). If it doesn't do what its title says, write what the diff shows.
    - PRs and review comments, if `gh` works; else "PRs not read".
    - CI failures, incident notes, Metrics before and after each ship.
-   - Agent session logs, with the person's yes.
+   - `.business/asks.md`, the questions agents logged. Never an agent's chat history or memory.
 
    Done when the window is stated as dates and each source is listed as read or not read.
 2. **Find the lessons.** Look for reverts, hotfixes, a feature followed by fixes, a check that failed twice, a slipped goal, an unwritten decision, and what went well. Keep the three that matter most.

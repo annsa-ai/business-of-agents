@@ -34,7 +34,7 @@ A private run: if the person says to keep it off the repo, write `.business/` to
 4. **Newer wins only inside one person's words on one topic.** Two different people, or two undated statements, is an open question, never a guess.
 5. **Every conflict has two sources, each with a date and a place.** A file and line, or a doc's link. No date: write `undated`.
 6. **Count, never estimate.** Say how many files and docs you read, and what you couldn't open.
-7. **Ask before you reach outside the repo.** Memory folders, other folders and connected tools (a drive, a wiki, a docs tool) each need a yes. Read only; you change nothing in a connected tool.
+7. **Ask before you reach outside the repo.** Other folders and connected tools (a drive, a wiki, a docs tool) each need a yes. Never read an agent's chat history, past sessions or memory folders. Read only; you change nothing in a connected tool.
 8. **No secrets.** Leave out keys, customer names next to money and personal details, in conflicts.md too.
 
 ## When tempted

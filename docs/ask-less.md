@@ -85,11 +85,14 @@ with what it found, then keeps going. You answer them all in one sitting.
 
 ## Or let your agent do it
 
-The `ask-less` skill reads the Claude Code and Codex session logs saved on the
-computer it runs on, counts every question, sorts them, and shows you the
-rules ranked by how many questions each would remove. It writes only the ones
-you pick. Cloud agents and Cursor don't leave logs it can read; paste a week of
-your agents' questions instead. The skill sends nothing anywhere itself.
+The `ask-less` skill finds the questions that keep coming back in your
+project's own history: rules added to your agent files, reverts, the same
+review comment on different pull requests, "TODO: ask" comments and notes.
+From then on, your agents log each question they ask you in
+`.business/asks.md`, so every run has fresh evidence. It counts them, sorts
+them, and shows you the rules ranked by how many questions each would remove.
+It writes only the ones you pick. It never reads your agents' chat history or
+memory.
 
 ```bash
 npx skills add annsa-ai/business-of-agents
