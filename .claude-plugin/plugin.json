@@ -7,6 +7,8 @@
     "url": "https://annsa.ai"
   },
   "homepage": "https://annsa.ai",
+  "documentationUrl": "https://github.com/annsa-ai/business-of-agents#readme",
+  "supportUrl": "https://github.com/annsa-ai/business-of-agents/issues",
   "repository": "https://github.com/annsa-ai/business-of-agents",
   "license": "MIT",
   "keywords": [
