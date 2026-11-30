@@ -32,7 +32,7 @@ Context cleanup finds those too.
 | Name | The company spelled two ways; an old product name in a listing |
 | Brand | Two taglines making different claims; a word you dropped still in use |
 | Positioning | "For agencies" in the deck, "for solo founders" on the site |
-| Offer and price | $249 on the site, $279 in the pricing doc |
+| Offer and price | 69 a month on the site, 79 in the pricing doc |
 | Copy and features | The site says a feature does X; the docs say Y; the code does Z |
 | Components | A pricing card or feature list hardcoded with last month's text |
 | Launch dates | "Ships 1 Dec" in the roadmap, "early January" in the launch post |
@@ -65,8 +65,8 @@ For what the product does today, the shipped code is the truth, and copy that
 describes it differently is stale. For what it should do or when it ships, a
 decision wins.
 
-It checks scope first: "$279 for new clients" and "existing clients keep
-$249" agree.
+It checks scope first: "79 a month for new clinics" and "existing clinics
+keep 69" agree.
 
 ## Docs in other tools
 
