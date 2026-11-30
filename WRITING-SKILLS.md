@@ -21,16 +21,16 @@ means the folder the skills are installed in (the one holding `business/`,
 6. `## Steps`: numbered. Read the real data first. Ask with a suggestion:
    one round of numbered questions, each with the answer you'd suggest, so the
    person can reply "yes", "yes except 3", or correct it. When the person
-   isn't there, record each question with
-   `python3 <skills folder>/review/scripts/add_question.py`, which writes it
-   to Open questions and `.business/decisions.json`. Each step ends with
+   isn't there, record each question as
+   `<skills folder>/review/references/open-questions.md` says: a line in
+   Open questions and an entry in `.business/decisions.json`. Each step ends with
    "Done when ...".
 7. `## The section it writes`: its exact shape, copied from
    `skills/business/assets/BUSINESS.md`.
 8. `## Examples`: one strong line and one weak one, with why. Examples
    come from the Tidewater example and are never copied into a real file.
-9. `## The self-check`: run `python3 <skills folder>/review/scripts/lint_plan.py BUSINESS.md`
-   (it says whether the repo looks public), then the skill's own checks. A failure is fixed or
+9. `## The self-check`: go through `<skills folder>/review/references/checklist.md`,
+   privacy pass first, and say what it checked; then the skill's own checks. A failure is fixed or
    dropped, not softened.
 10. `## When to run it again`: on a schedule (weekly, monthly) or after an
     event (a release, a new agent, a new hire).
@@ -51,14 +51,13 @@ tagged `?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_c
 
 ## Lines every skill carries
 
-Each skill says these somewhere. The checker looks for the first four; check the
-last three by eye:
+Each skill says these somewhere:
 
 - It reads BUSINESS.md, and copies `<skills folder>/business/assets/BUSINESS.md` if it's missing.
-- Unanswered questions are recorded with `add_question.py`.
+- Unanswered questions are recorded as `review/references/open-questions.md` says.
 - It makes sure agents are pointed at BUSINESS.md, as the Business skill's
   "Point agents at BUSINESS.md" step says.
-- Its self-check runs `lint_plan.py`.
+- Its self-check goes through `review/references/checklist.md`, privacy pass first.
 - In a Review run it sets `Status: draft`; the note at the top of BUSINESS.md
   tells readers what draft means.
 - If the person says to keep it off the repo, it works in the folder they name.
@@ -67,13 +66,12 @@ last three by eye:
 ## Adding a skill
 
 1. Make `skills/<name>/SKILL.md` with the parts above, under 200 lines.
-2. Give it one section of BUSINESS.md, or make it a tool skill that runs a script (add it to `TOOLS` in the checker).
+2. Give it one section of BUSINESS.md, or make it a tool skill with a job of its own. Skills are instructions only: no scripts or programs.
 3. Add a plain-words page at `docs/<name>.md` and a row to the README table.
 4. Run the checks below, then a cold run and a before-and-after run.
 
 ## Checks to run
 
-```
-python3 skills/review/scripts/lint_plan.py plans/examples/tidewater/BUSINESS.md
-python3 skills/business-page/scripts/business_page.py plans/examples/tidewater/BUSINESS.md /tmp/page.html
-```
+Ask an agent to check `plans/examples/tidewater/BUSINESS.md` against
+`skills/review/references/checklist.md`, then run the new skill on a copy of
+the example and read what it wrote.

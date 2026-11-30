@@ -47,17 +47,17 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
 
 1. **Read what agents were already told.** In the project: AGENTS.md, CLAUDE.md, `.cursor/rules/`, `.github/copilot-instructions.md`, GEMINI.md. With the person's yes: their user-level files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) and the agent's memory for this project (`~/.claude/projects/<project folder>/memory/`). Keep every line that says what an agent may do alone, what it must ask first, or who decides. Note each line's file, and its date if the file gives one. Done when each kept line has a file.
 2. **List, ask, then read the asks.** List first; it reads only folder names:
-   `python3 <skills folder>/ask-less/scripts/find_asks.py --list`
+   list the session folders as `<skills folder>/ask-less/references/logs.md` says
    Show the person the folders and counts, and ask whether you may read those past sessions. After a yes:
-   `python3 <skills folder>/ask-less/scripts/find_asks.py --days 14 --yes`
-   It writes `~/.ask-less/asks.jsonl`, outside any repo, with keys, emails, phone numbers and passwords redacted. Read `references/logs.md` when no logs are on this computer, or another session folder may belong to this business. Done when you have the asks, or an open question saying why not.
+   read the last 14 days, as that guide says
+   Write the asks to `~/.ask-less/asks.jsonl`, outside any repo, with keys, emails, phone numbers and passwords redacted. Read `references/logs.md` when no logs are on this computer, or another session folder may belong to this business. Done when you have the asks, or an open question saying why not.
 3. **Drop what isn't an ask:** labels, headings, examples, questions the agent answered itself. Count what you dropped.
 4. **Repeats become rules.** The same decision asked two or more times, in any words, is a rule waiting to be written. Write it in one sentence, in the person's words where they gave them, and rank by asks removed.
 5. **One-off answers become decisions.** Where the next message clearly answers the question ("yes, merge it", "no, ask me first", "go with B"), write a row in Decisions: the date, the question and answer in one line, the person, and the session as the source. Skip anything unclear.
 6. **Check against what's written.** A rule from step 4 that's already in a file from step 1 isn't new: quote the file instead. A file rule the person later answered against goes to Open questions.
 7. **Ask with a suggestion.** One round: which rules to keep, each with your suggestion. If the person isn't there, record each question:
-   `python3 <skills folder>/review/scripts/add_question.py BUSINESS.md --for <who> --skill <name> --question "..." --why "..." --option "<recommended>*" --option "..."`
-   It writes the Open questions line and `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business.
+   add it as `<skills folder>/review/references/open-questions.md` says
+   That's the Open questions line plus its entry in `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business.
 8. **Write the section.** Then add the rows to Decisions, leaving existing rows as they are. Keep the tally in `.business/ask-less-tally.md`. Offer to delete `~/.ask-less/asks.jsonl`, the notes kept outside your repo. Done when the rules pass "Rules for writing rules" below.
 
 ## The section it writes
@@ -105,7 +105,7 @@ Weak: `Use good judgment about deploys.` Nobody said it, and an agent can't tell
 
 ## The self-check
 
-Run `python3 <skills folder>/review/scripts/lint_plan.py BUSINESS.md`. It says whether the repo looks public, and checks money if it is. Then:
+Go through `<skills folder>/review/references/checklist.md` line by line, starting with its privacy pass, and say in one line what that pass checked. It says how to tell whether the repo is public, and what to check if it is. Then:
 
 - Every rule and decision names its file or session.
 - No rule hands an agent production data, money, sign-in or customer words.

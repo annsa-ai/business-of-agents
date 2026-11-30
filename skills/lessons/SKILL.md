@@ -56,8 +56,8 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
 4. **Find decisions already made.** Look in PRs, issues, commit bodies and chat for "we'll do X" or "let's not do Y". A decision that contradicts an old row is a new row; say what it replaces. Keep rows Ask Less added as they are.
 5. **Ask with a suggestion.** One numbered round of questions, each with the answer you'd pick, so the person can reply "yes", "yes except 3", or correct it. Send each to whoever decides, from Who owns what. Lessons they don't pick are dropped.
    If the person isn't there, record each question:
-   `python3 <skills folder>/review/scripts/add_question.py BUSINESS.md --for <who> --skill lessons --question "..." --why "..." --option "<recommended>*" --option "..."`
-   It writes the Open questions line and `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business.
+   add it as `<skills folder>/review/references/open-questions.md` says
+   That's the Open questions line plus its entry in `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business.
 6. **Write the section,** replacing only "Decisions". Keep the older rows and add the new ones. Keep the 8 most recent decisions and 3 lessons; move older ones to `BUSINESS-archive.md`. Leave other sections alone. A lesson goes to Ask Less as a rule, not into AGENTS.md.
    Done when the section ends with a Sources line and no other section changed.
 
@@ -88,7 +88,7 @@ Weak: `- We rushed the reminders and should test more.` Invented cause, no evide
 
 ## The self-check
 
-Run `python3 <skills folder>/review/scripts/lint_plan.py BUSINESS.md`. It says whether the repo looks public, and checks money if it is. Then:
+Go through `<skills folder>/review/references/checklist.md` line by line, starting with its privacy pass, and say in one line what that pass checked. It says how to tell whether the repo is public, and what to check if it is. Then:
 
 - Three cited ids or files, opened at random, exist.
 - Every cause is backed by something you read, or says `cause unknown`. No lesson names a person as the cause.

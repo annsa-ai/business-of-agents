@@ -1,21 +1,11 @@
-# Reading past sessions
+# Reading past sessions by hand
 
-Read this when no logs are on this computer, or when another session folder may belong to this business.
+Past Claude Code sessions live in `~/.claude/projects/<folder>/` as `.jsonl` files, one folder per project (the project path with `/` turned into `-`). Codex keeps sessions in `~/.codex/sessions/`, and each file's first line names its folder.
 
-## Listing first
+1. **List first, read nothing.** Show the person the folder names and how many session files each holds (`ls`, and a count of files from the last 14 days). Ask: "May I read these past Claude Code and Codex sessions on this computer?" Read nothing until they say yes. Nobody there to say yes: skip this and record an open question.
+2. **Only this project.** Read the folder that matches this project exactly, plus its worktrees. Other folders: ask which belong to this business first.
+3. **Find the asks.** In the last 14 days, find the times an agent asked the person something and waited (a question to the person, or an ask-user tool call), and the person's next reply. Search with `grep` for `?` in the assistant's messages and for ask-user tool calls, then read around each hit.
+4. **Hide private details before you write or show anything.** Replace keys, tokens, passwords, email addresses, phone numbers and long hex ids with `[redacted]`.
+5. **Write** each ask to `~/.ask-less/asks.jsonl`, outside any repo: one line each, with `id`, `question`, `time` and `next_message`. Offer to delete the folder when you're done.
 
-`find_asks.py --list` reads only folder names, and the first line of each Codex session (where Codex records the folder). It never reads what was said. Show the person the folders and counts it prints, then ask: "May I read these past Claude Code and Codex sessions on this computer?" Run `--days 14 --yes` only after a yes. Without `--yes` it reads nothing.
-
-## What it reads and writes
-
-It matches this project's folder exactly, plus its worktrees. `--project <path>` names another. It writes `~/.ask-less/asks.jsonl`, outside any repo. Each line has an `id`, the `question`, the time and the person's `next_message`, with keys, emails, phone numbers and passwords replaced by `[redacted]`.
-
-## Other session folders
-
-Other folders are listed by name only. Ask which belong to this business before reading them. Read an approved one with `--project <path>`.
-
-## Fallbacks
-
-- Nobody is there to say yes: skip the read and record an open question.
-- No logs (Cursor, or a cloud agent whose past sessions aren't on this computer): ask the person to paste a week of questions and their replies.
-- Pasted text is read the same way: count the asks, drop what isn't one, and keep the person's wording.
+No sessions on this computer (Cursor, or a cloud agent): ask the person to paste a week of their agents' questions and their replies, and read that the same way.

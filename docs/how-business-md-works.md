@@ -9,8 +9,9 @@ slug: how-business-md-works
 This is what to expect from BUSINESS.md, and the rules your agents follow when
 they write it. Read it before you edit the file by hand, or when something in
 it surprises you. The rules are written to the agent ("you"), because that's
-who follows them; you can hold them to it. `skills/review/scripts/lint_plan.py`
-checks a BUSINESS.md against them.
+who follows them; you can hold them to it. The checklist in
+`skills/review/references/checklist.md` is how every skill checks a BUSINESS.md
+against them before saving it.
 
 ## Two rules come first
 
@@ -85,10 +86,10 @@ The reader is the busiest person on the team, or an agent about to act.
 
 ## What stays out
 
-BUSINESS.md is shared with everyone who has the repo. The lint
-(`lint_plan.py`) says whether the repo looks public: a LICENSE file or GitHub
-saying PUBLIC means public, and when it can't tell, it treats the repo as
-public. `--internal` overrides it.
+BUSINESS.md is shared with everyone who has the repo. The checklist says how
+to tell whether the repo is public: a LICENSE file or GitHub saying PUBLIC means
+public, and when it can't tell, it treats the repo as public. Say "this repo is
+private" to override it.
 
 - Never: keys, passwords, customer names next to money, personal data.
 - Public repo: no revenue, customer counts or prices that aren't on the

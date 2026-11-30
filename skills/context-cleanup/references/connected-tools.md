@@ -23,7 +23,7 @@ tool's own app).
    <the doc's text>
    ```
 
-   `gather_facts.py` reads that header, so the doc's own date is used, not
+   Read that header, so the doc's own date is used, not
    the day you copied it.
 4. Read only. You change nothing in a connected tool; stale copies there are
    listed with their link and the new text, and the person changes them.

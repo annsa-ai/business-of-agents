@@ -24,7 +24,7 @@ Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's fi
 
 You may write `.business/`, BUSINESS.md's Open questions, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) and the .gitignore line (add `.business/` to .gitignore if it's missing). Every other change, in the repo or in a connected tool, waits for the person's yes, file by file.
 
-A private run: if the person says to keep it off the repo, write `.business/` to a folder they name, outside the repo and any synced folder, keep the working BUSINESS.md inside that folder (so `add_question.py` touches no repo file), and change no file in the repo.
+A private run: if the person says to keep it off the repo, write `.business/` to a folder they name, outside the repo and any synced folder, keep the working BUSINESS.md inside that folder (so no repo file changes), and change no file in the repo.
 
 ## Hard rules
 
@@ -53,13 +53,11 @@ A private run: if the person says to keep it off the repo, write `.business/` to
 2. **Copy what lives in tools.** For each connected tool they said yes to (a drive, a wiki, a docs tool), use the agent's connector to read each relevant doc, and save its text to `.business/sources/<tool>/<title>.md` with a header, as `references/connected-tools.md` shows. No connector: ask for an export folder instead. Done when each yes has its copies or a note saying why not.
 3. **Gather.** Run, from the repo root:
 
-   ```bash
-   python3 <skills folder>/context-cleanup/scripts/gather_facts.py . [--extra <folder>]
-   ```
+   Gather the facts by hand, as `<skills folder>/context-cleanup/references/gathering-facts.md` says.
 
-   It writes `.business/facts.json`: every line about the name, tagline, price, customer and decisions, by file, newest first. It reads `.business/sources/` too. If a topic comes back with hundreds of lines, run it again one topic at a time (`--kinds price`, `--kinds launch`) and read those. Done when you have its counts.
+   That gives `.business/facts.md`: every line about the name, tagline, price, customer and decisions, by file, newest first. It reads `.business/sources/` too. If a topic comes back with hundreds of lines, do it again one topic at a time. Done when you have its counts.
 4. **Compare, topic by topic.** Name and spelling; brand (tagline, voice, words you use or ban); positioning (category, who it's for, what makes it different); offer and price; product copy and feature descriptions, including text hardcoded in components (a pricing card, a feature list, an empty state); launch dates and timelines; priorities and roadmap order; decisions and principles; who decides what. For each, put every version side by side with its source, date and who said it. Read beyond the script's lines where a topic needs it. Done when every topic says `agrees`, `conflict` or `not stated`.
-5. **Work out what's current.** For each conflict, apply `references/which-wins.md`. If the person's own words settle it, write the current answer and its source. If not, record it with `python3 <skills folder>/review/scripts/add_question.py BUSINESS.md --for <who> --skill context-cleanup --question "<...>" --why "<both sources>" --option "<newer version>*" --option "<other version>"` (the `*` marks your suggestion; add `--first` for a price or money conflict). Done when every conflict is settled or in Open questions.
+5. **Work out what's current.** For each conflict, apply `references/which-wins.md`. If the person's own words settle it, write the current answer and its source. If not, record it as an open question, as `<skills folder>/review/references/open-questions.md` says; a price or money conflict goes first. Done when every conflict is settled or in Open questions.
 6. **List every stale copy.** For each conflict, settled or open (for an open one, against the version you suggested, and say so), every file, line or doc link still carrying the old version, with the text to replace it. Done when the list is complete and counted.
 7. **Trace the knock-on.** A conflict does damage after the day the versions split: things got built, said or decided on the stale one. For each conflict, settled or open, find the split date (when the newer version first appears), then look for what used the old version after it: commits and pull requests that touched a stale copy, goals, targets and metrics worked out from the old number, pages, emails and drafts that quote it, decisions that cite it, and agent answers or code that rely on it. Say what each needs: redo, check, or nothing. Write `unknown` where you can't see it, such as what a customer was told on a call. For each conflict, write at least one knock-on line that names who saw or used the stale version since the split (customers or prospects on a page, agents quoting it from their notes or rules, a number worked out from it) and what to check. If you find none, write `none found` and what you searched. Done when every conflict has a split date and at least one knock-on line.
 8. **Find the duplication.** For each fact stated in three or more places (list two-place ones in one line), name one home for it (BUSINESS.md for business facts, the pricing page for public prices, the brand doc for words) and suggest which copies could point there instead of repeating it. Copies the public reads (the site, listings) stay; internal ones are the candidates. Done when each widely copied fact has a suggested home.
@@ -71,7 +69,7 @@ A private run: if the person says to keep it off the repo, write `.business/` to
    - An open one says both versions and who chooses: "Open: 6 practitioners in the pricing doc, 8 in Sam's note. Jo to choose." Say what each side says; don't argue the case.
    - Things that aren't two versions of one fact (a data error, a broken rule) go after the list under "Also found": three at most, one line each with what to do, in words the person uses (no client codes, no "MRR"). The rest stay in conflicts.md.
    Then show conflicts.md for the detail. On a yes, fix the stale lines in the repo, and the lines in BUSINESS.md's "What we do" and "Decisions" that a settled conflict proves stale (a new Decisions row replaces an old one, it doesn't edit it). For connected tools, give the link and the new text; the person changes those. Done when each fix is made, declined or handed over.
-10. **Stop it growing back.** Offer one rule for How we decide: "We don't call a change to the name, price or positioning done until every copy in `.business/conflicts.md` matches." If they're not there, record it with `add_question.py`. Done when it's accepted, declined or recorded.
+10. **Stop it growing back.** Offer one rule for How we decide: "We don't call a change to the name, price or positioning done until every copy in `.business/conflicts.md` matches." If they're not there, record it as an open question. Done when it's accepted, declined or recorded.
 
 ## The section it writes
 
@@ -102,7 +100,7 @@ Also found: <one line each: what, and what to do>.
 - **<Fact>:** in <n> places. Home: <where>. Could point there instead: <file or link>, ...
 ```
 
-Open questions gets one line per unsettled conflict, through `add_question.py`.
+Open questions gets one line per unsettled conflict, as an open question.
 
 ## Examples
 
@@ -112,7 +110,7 @@ Weak: "Pricing seems inconsistent across a few files; probably $79." Why: no sou
 
 ## The self-check
 
-Run `python3 <skills folder>/review/scripts/lint_plan.py BUSINESS.md` (it says whether the repo looks public). Then check conflicts.md: every conflict has two sources with dates; every "settled" names whose words settled it; every stale copy has a path or link; the counts are real; no secret, customer name next to money or personal detail. A failure is fixed or dropped, not softened.
+Go through `<skills folder>/review/references/checklist.md` line by line, starting with its privacy pass, and say in one line what that pass checked. It says how to tell whether the repo is public, and what to check if it is. Then check conflicts.md: every conflict has two sources with dates; every "settled" names whose words settled it; every stale copy has a path or link; the counts are real; no secret, customer name next to money or personal detail. A failure is fixed or dropped, not softened.
 
 ## When to run it again
 

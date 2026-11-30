@@ -36,7 +36,7 @@ that holds this skill's folder), fill only "What we do", and write
    the end.
 5. **No secrets:** no keys, passwords or personal data, and customer quotes
    carry no names. Say what to write instead: `unknown`, or leave it out.
-6. **Public repo** (`lint_plan.py` tells you): revenue, customer counts and
+6. **Public repo** (`<skills folder>/review/references/checklist.md` says how to tell): revenue, customer counts and
    prices not on the public site read `private`. Prices already on the site
    are fine, and so are prices on the project's own pricing page (a pricing
    file or page in the repo): write them as they are.
@@ -81,8 +81,8 @@ that holds this skill's folder), fill only "What we do", and write
 
    Done when each of the ten fields has a source line or `unknown`.
 4. **If the person isn't there, don't wait.** Record each question:
-   `python3 <skills folder>/review/scripts/add_question.py BUSINESS.md --for <who> --skill <name> --question "..." --why "..." --option "<recommended>*" --option "..."`
-   It writes the Open questions line and `.business/decisions.json`. `<who>`
+   add it as `<skills folder>/review/references/open-questions.md` says
+   That's the Open questions line plus its entry in `.business/decisions.json`. `<who>`
    comes from Who owns what; if nobody owns it, the person who runs the
    business. Write the rest of the section with `unknown` where needed.
 5. **Write the section** in the shape below. Leave every other section as it
@@ -143,7 +143,7 @@ the pitch. An agent can't tell who to write for.
 
 ## The self-check
 
-Run `python3 <skills folder>/review/scripts/lint_plan.py BUSINESS.md`. It says whether the repo looks public, and checks money if it is. Then check. A failure is fixed or dropped, not softened.
+Go through `<skills folder>/review/references/checklist.md` line by line, starting with its privacy pass, and say in one line what that pass checked. It says how to tell whether the repo is public, and what to check if it is. Then check. A failure is fixed or dropped, not softened.
 
 - Every line has a source, or says `unknown`.
 - The section ends with a `Sources:` line.

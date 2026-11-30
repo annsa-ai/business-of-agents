@@ -53,8 +53,7 @@ the reading, metrics or pages.
 
 **Another agent?** Codex, Cursor and anything that reads
 [Agent Skills](https://agentskills.io): `npx skills add annsa-ai/business-of-agents`.
-Cursor users install this way too. This needs Node.js; the decision page and
-page scripts need Python 3.
+Cursor users install this way too. This needs Node.js.
 
 ## The skills
 
@@ -63,7 +62,7 @@ run one on its own, or all of them together.
 
 | Say | Skill | What you get |
 |---|---|---|
-| "set up my business for agents" | Review | All of it, then one page of the top changes and the questions only you can answer |
+| "set up my business for agents" or "write our BUSINESS.md" | Review | All of it, then one page of the top changes and the questions only you can answer |
 | "write down what we do" | Business | Agents stop asking who the customer is or what matters |
 | "what should we focus on?" | Goals | Your top 3 focus (profit, customer, people or purpose), each with a number, an owner and the next move |
 | "how are we doing?" | Metrics | The few numbers that matter, and how any agent can refresh them |
@@ -104,9 +103,12 @@ the safest option and keep going.
   your agents' questions instead. Context cleanup, with your yes, also reads
   folders you name (your agents' memory, a docs folder) and shared docs your
   agent can reach, such as a drive or a wiki. It only reads them; it never
-  changes them. The skills send nothing anywhere
-  themselves, apart from one `gh repo view` check to see whether your repo is
-  public; your agent sends what it reads to its model, as it always does.
+  changes them. The skills are instructions only, with no code of their own.
+  To check whether your repo is public, your agent may ask GitHub once
+  (`gh repo view`); otherwise nothing is sent anywhere, apart from what your
+  agent sends to its model, as it always does. Before it saves BUSINESS.md, it does a privacy pass and tells you
+  what it checked: no keys, passwords, emails, phone numbers or names next to
+  money, and revenue and customer counts kept out of a public repo.
 - **What it changes:** it writes `BUSINESS.md` (and `BUSINESS-archive.md` when
   old decisions pile up), adds a line pointing agents at it to AGENTS.md (and to CLAUDE.md, GEMINI.md
   or Copilot's instructions if you have them; CLAUDE.md also gets
@@ -129,6 +131,4 @@ the plan your AI agents work from:
 
 ## License
 
-MIT license. See [LICENSE](LICENSE). The page scripts embed the Geist fonts,
-which have their own license, the SIL Open Font License 1.1: see
-[GEIST-OFL.txt](skills/business-page/scripts/GEIST-OFL.txt).
+MIT license. See [LICENSE](LICENSE).

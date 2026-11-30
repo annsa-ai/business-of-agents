@@ -51,8 +51,8 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
 3. **Find who owns each.** The person names an owner, or a file names who is responsible. Sources disagree: show both and ask.
 4. **Ask, with a suggestion.** One round, five questions at most, only for gaps, each with your answer, so the person can reply "yes", "yes except 3", or correct it. For example: "1. Who owns keeping clinics? Suggest: nobody yet. No file names one (Sam has the most commits, which isn't ownership)." On a team, ask the person who runs the business, and send a question about an outcome to its owner.
 5. **If the person isn't there,** record each question:
-   `python3 <skills folder>/review/scripts/add_question.py BUSINESS.md --for <who> --skill <name> --question "..." --why "..." --option "<recommended>*" --option "..."`
-   It writes the Open questions line and `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business. Carry on with the rows a source supports.
+   add it as `<skills folder>/review/references/open-questions.md` says
+   That's the Open questions line plus its entry in `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business. Carry on with the rows a source supports.
 6. **Write the section,** replacing only "Who owns what". Leave every other section as it was. Done when found outcomes = rows + outcomes left out.
 7. **Hiring, only when asked.** Read `references/hiring.md`.
 
@@ -82,7 +82,7 @@ Weak: `| Quality | reviewer agent | seems like a fit |` "Quality" is an activity
 
 ## The self-check
 
-Run `python3 <skills folder>/review/scripts/lint_plan.py BUSINESS.md`. It says whether the repo looks public, and checks money if it is. Then:
+Go through `<skills folder>/review/references/checklist.md` line by line, starting with its privacy pass, and say in one line what that pass checked. It says how to tell whether the repo is public, and what to check if it is. Then:
 
 - Every outcome has one owner, or `nobody`.
 - Every row has a source.

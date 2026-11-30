@@ -13,13 +13,7 @@ team gets the same design and BUSINESS.md stays the source of truth.
 
 1. Find BUSINESS.md at the root of the repo. If it's missing, say so and
    suggest the `business` skill, and stop there.
-2. Run, from the repo root:
-
-   ```bash
-   python3 <skills folder>/business-page/scripts/business_page.py BUSINESS.md <out.html>
-   ```
-
-   Default `<out.html>` is `.business/business.html`. Use the name the
+2. Write the page as `<skills folder>/review/references/pages.md` says. Default name: `.business/business.html`. Use the name the
    person gives if they give one.
 3. Tell the person where the page is. If BUSINESS.md says `draft` or holds
    internal numbers, say so before they share it. Done when you have given the
