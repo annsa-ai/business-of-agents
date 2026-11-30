@@ -12,8 +12,12 @@ Updated <date> · Status: draft, <who> to confirm
 
 ## Top 3 Business Focus
 
-<!-- Written by Goals; Review updates the next moves. Three at most, ranked.
-     Each is one type: Profit, Customer, People or Purpose. -->
+<!-- Written by Goals; Review updates the next moves. Three at most, numbered
+     in the person's order. Each is one type: Profit, Customer, People or
+     Purpose, with an owner ("<who>, until named" if nobody is yet, never
+     "nobody"). "Focus 1 comes first", unless the person said two goals clash
+     and they haven't decided: then "Listed in <who>'s order. Which wins when
+     they clash is open." -->
 Until <date>. Focus 1 comes first.
 
 1. **<Type> · <what becomes true>.** Number: <name>, <now> → <target> by <date>. Owner: <who>. Next: <the one move that matters most>.
@@ -104,3 +108,5 @@ Sources: <...>.
 What we're still deciding, and who decides.
 
 - **For <who>:** <question, with what you found>
+
+Sources: <people and documents the questions came from>.

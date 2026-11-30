@@ -145,9 +145,13 @@ def main():
             where = "the decide page only (Open questions already holds seven)"
         else:
             if not idx:
-                if lines and lines[-1].strip():
-                    lines.append("")
-                lines.append(line)
+                src = [i for i, l in enumerate(lines) if l.startswith("Sources:")]
+                if src:  # questions go above the section's Sources line
+                    lines[src[0]:src[0]] = [line, ""]
+                else:
+                    if lines and lines[-1].strip():
+                        lines.append("")
+                    lines.append(line)
             elif a.first:
                 if len(idx) >= MAX_OPEN:  # the last one moves to the decide page only
                     del lines[idx[-1]]

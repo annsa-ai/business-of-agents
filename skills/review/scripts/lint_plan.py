@@ -24,7 +24,7 @@ from pathlib import Path
 
 SECTIONS = ["Top 3 Business Focus", "What we do", "Metrics", "Who owns what", "How we decide", "Decisions", "Open questions"]
 JARGON = [r"\bplaybooks?\b", r"\bround\b", r"\bfoundations?\b", r"\bhard rule", r"\bbets?\b", r"\bnorth star\b",
-          r"\bassumed\b", r"\b[A-Z]\d{1,2}\b(?=[:\s])", r"\bsuper ic\b", r"\bdecisions\.json\b", r"\bconflicts to settle\b", r"\bcohort\b", r"\bsame-week\b", r"\bvanity\b", r"\(Q\d+\)", r"\bMRR\b", r"\bARR\b", r"\bKPIs?\b", r"\bnet new\b", r"decide\.html"]
+          r"\bassumed\b", r"\b[A-Z]\d{1,2}\b(?=[:\s])", r"\bsuper ic\b", r"\bdecisions\.json\b", r"\bconflicts to settle\b", r"\bcohort\b", r"\bsame-week\b", r"\bvanity\b", r"\(Q\d+\)", r"\bMRR\b", r"\bARR\b", r"\bKPIs?\b", r"\bnet new\b", r"decide\.html", r"\bhotfix(?:es)?\b", r"\bUTC\b", r"\bPRs?\b", r"\bdiffs?\b", r"\brepo\b", r"\bTo refresh:", r"\bconfig\b", r"\bsandbox\b", r"\bcommits?\b", r"\bREADME\b"]
 MAX_WORDS, MAX_LINES, MAX_CELL, MAX_BULLET = 25, 120, 20, 35
 
 PRIVATE = [
@@ -140,7 +140,7 @@ def main():
     for block in blocks:
         title, _, body = block.partition("\n")
         title = title.strip()
-        if title not in SECTIONS or title == "Open questions":
+        if title not in SECTIONS:
             continue
         if "not written yet" in body.lower():
             continue
@@ -175,6 +175,9 @@ def main():
     for l in focus:
         if not re.match(r"\d+\. \*\*(Profit|Customer|People|Purpose) · ", l):
             problems.append(f"a focus needs a type (Profit, Customer, People or Purpose): {l[:50]}")
+        owner = re.search(r"Owner:\s*([^.]*)", l)
+        if not owner or re.match(r"(nobody|no one|none|unknown|tbd)\b", owner.group(1).strip(), re.I):
+            problems.append(f'a focus needs an owner; write "Owner: <who>, until named" if nobody is set: {l[:50]}')
     for line in oq.splitlines():
         if line.startswith("- ") and not re.match(r"- \*\*For [^*]+:\*\*", line):
             problems.append(f'open question not addressed to a person ("- **For <who>:** ..."): {line[:60]}')
@@ -187,6 +190,20 @@ def main():
                 if len(cell.split()) > MAX_CELL:
                     problems.append(f"line {n}: a {len(cell.split())}-word table cell; keep cells under {MAX_CELL} words")
                     break
+        if line.startswith("Sources:") and len([x for x in re.split(r"[;,]", line[8:]) if x.strip()]) > 6:
+            problems.append(f"line {n}: a long Sources line; name five documents or people at most")
+        if not line.startswith("#") and (len(re.findall(r"\b\d+\s+(?:[A-Za-z]+\s+){0,2}at\s+[$£€]?\d", line)) >= 2
+                                          or re.search(r"\b\d+\.\d{2}\s+[A-Za-z-]+\s+(?:clinics|clients|customers)", line)):
+            problems.append(f"line {n}: working out a sum in the text; keep one plain Open question and no figures")
+        if re.search(r"\b(?:this run|in this session|couldn't (?:read|run)|not readable|could not (?:read|run))\b", line, re.I):
+            problems.append(f"line {n}: a note about this run; leave it out, or ask it as an open question")
+        pace = re.sub(r"(?i)focus \d", "", line)
+        if line.lower().startswith("on pace") and (len(re.findall(r"[$£€]\s?\d", pace)) >= 2 or len(re.findall(r"\d[\d,.]*", pace)) > 4):
+            problems.append(f"line {n}: sums in the pace line; say what's needed and what the last two periods did, nothing more")
+        if re.match(r"\s*- ", line) and not re.match(r"\s*- \*\*(?:Price|Feedback|Offer)", line):
+            items = len(re.findall(r",\s|\sand\s|\sor\s|;\s", re.sub(r"\([^)]*\)", "", line)))
+            if items >= 5:
+                problems.append(f"line {n}: a bullet listing {items + 1} things; split it, three at most")
         if line.startswith(("|", "#", "Sources:", "Readings:")):
             continue
         if re.match(r"\s*(- |\d+\. )", line) and len(line.split()) > MAX_BULLET:
@@ -196,6 +213,12 @@ def main():
             problems.append(f"line {n}: write as \"we\", not \"I\" or \"my\" (outside quotes)")
         if re.search(r"\b[0-9a-f]{7}\b", line) and re.search(r"[a-f]", re.search(r"\b[0-9a-f]{7}\b", line).group(0)):
             problems.append(f"line {n}: commit hash in the text; put it in the Sources line")
+        if not line.startswith(("Sources:", "|")):
+            m = re.search(r"\((?=[^)]*(?:\.md|\.csv|\.mdc|\.json|\bp\d{1,2}\b))[^)]*\)", line)
+            if m:
+                problems.append(f"line {n}: citation {m.group(0)[:40]!r} in the text; move it to the Sources line")
+            elif re.search(r"\bp\d{1,2}\b", line):
+                problems.append(f"line {n}: a question number like p1 in the text; name the person and date instead")
         for pat in JARGON:
             m = re.search(pat, line, re.I if "A-Z" not in pat else 0)
             if m and (m.group(0).lower() in allowed or m.group(0).lower().rstrip("s") in allowed
@@ -208,7 +231,14 @@ def main():
             if words > MAX_WORDS:
                 problems.append(f"line {n}: {words}-word sentence; keep under {MAX_WORDS}")
 
+    section = ""
     for n, line in enumerate(raw.splitlines(), 1):
+        if line.startswith("## "):
+            section = line[3:].strip()
+        if section and not line.startswith(("Sources:", "#", "<!--")):
+            m = re.search(r"`[^`]+`|(?<![\w.-])(?!BUSINESS(?:-archive)?\.md\b)(?!(?:AGENTS|CLAUDE|GEMINI|README)\.md\b)[\w./-]*[\w-]\.(?:md|mdc|csv|json|sh|py|js|ts|ya?ml|env|example|sql)\b", line)
+            if m:
+                problems.append(f"line {n}: file or command {m.group(0)!r} in the text; name it plainly and put the file in the Sources line")
         for label, pat in PRIVATE:
             if any(not is_test_value(m.group(0)) for m in pat.finditer(line)):
                 problems.append(f"line {n}: {label}; keep private details out of the plan")

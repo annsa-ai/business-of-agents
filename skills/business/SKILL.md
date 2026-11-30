@@ -1,7 +1,7 @@
 ---
 name: business
 description: >
-  Business: writes "What we do" in BUSINESS.md (customer, offer, price, what we won't do) and creates BUSINESS.md if it's missing. Use first in a new project, or when agents don't know what the business does or who it's for. Trigger on: "write down what we do", "what do we do", "BUSINESS.md".
+  This skill should be used when the user asks to "write down what we do", "what do we do", "set up BUSINESS.md" or "create a BUSINESS.md", when starting a new project, or when agents don't know what the business does or who it's for. It writes "What we do" in BUSINESS.md (customer, offer, price, what we won't do) and creates BUSINESS.md if it's missing.
 ---
 
 # Business
@@ -38,7 +38,8 @@ that holds this skill's folder), fill only "What we do", and write
    carry no names. Say what to write instead: `unknown`, or leave it out.
 6. **Public repo** (`lint_plan.py` tells you): revenue, customer counts and
    prices not on the public site read `private`. Prices already on the site
-   are fine.
+   are fine, and so are prices on the project's own pricing page (a pricing
+   file or page in the repo): write them as they are.
 7. **End the section with sources.** One `Sources:` line naming files, pages
    and people. A fact with no source is left out or written `unknown`.
 8. **What the person says outranks how things are set up.** If they disagree
@@ -56,8 +57,8 @@ that holds this skill's folder), fill only "What we do", and write
 ## Steps
 
 1. **One business.** If the repo serves more than one product, ask which, in
-   one line. Default: the product this repo builds. Done when you can name the
-   one product.
+   one line. Default: the product this repo builds. Done when the one product
+   is named.
 2. **Read before you ask.** The README, BUSINESS.md, AGENTS.md or CLAUDE.md,
    docs, pricing and feedback files, package metadata, and the home, pricing
    and about pages if they're in the repo or the person gives a URL. Note each
@@ -115,7 +116,7 @@ Open questions, not into the file.
 
 - **Company:** <name>
 - **Website & socials:** <links, or unknown>
-- **Ideal customer:** <who, as specifically as you can>
+- **Ideal customer:** <who, as specifically as possible>
 - **Offer:** <what you sell>
 - **Price:** <plans and prices, or unknown>. Say if it's public (on the site); every other number in this file is internal.
 - **Feedback:** <what customers say, quoted, no names>

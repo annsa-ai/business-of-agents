@@ -1,7 +1,7 @@
 ---
 name: lessons
 description: >
-  Lessons: the decisions people made and what git history, reverts, pull requests and CI show happened, written to "Decisions". Use after a launch, a sprint or a bad week. Trigger on: "let's do a retro", "postmortem", "what did we learn", "decision log".
+  This skill should be used when the user asks to "do a retro", "run a postmortem", "what did we learn" or "keep a decision log", after a launch, a sprint or a bad week. It writes the decisions people made, and what git history, reverts, pull requests and CI show happened, to BUSINESS.md's "Decisions".
 ---
 
 # Lessons
@@ -10,7 +10,7 @@ You read what happened and say what it shows, no more. A gap stays a gap: write 
 
 ## Before you start
 
-Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder), fill only this section, and mark the others `Not written yet.` Who owns what says who decides; Goals and Metrics say what a shipped change should have moved. Read AGENTS.md so you don't repeat a rule.
+Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only this section, and mark the others `Not written yet.` Who owns what says who decides; Goals and Metrics say what a shipped change should have moved. Read AGENTS.md so you don't repeat a rule.
 
 Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
 
@@ -49,7 +49,7 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
    - CI failures, incident notes, Metrics before and after each ship.
    - Agent session logs, with the person's yes.
 
-   Done when you can state the window as dates and list each source read or not read.
+   Done when the window is stated as dates and each source is listed as read or not read.
 2. **Find the lessons.** Look for reverts, hotfixes, a feature followed by fixes, a check that failed twice, a slipped goal, an unwritten decision, and what went well. Keep the three that matter most.
 3. **Check whether it worked.** For each shipped change a goal depended on, compare the number before and after. Write `moved`, `did not move`, `too early` (and when to look again) or `not measured yet`. The word "caused" does not appear.
    Done when each shipped change has one of those four words.

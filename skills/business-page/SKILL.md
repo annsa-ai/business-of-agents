@@ -1,7 +1,7 @@
 ---
 name: business-page
 description: >
-  Business page: turns BUSINESS.md into one designed HTML page to read and share, with no network calls. Use when someone asks for a page, HTML or report from BUSINESS.md. Trigger on: "make it a page", "turn BUSINESS.md into HTML", "share it with the team".
+  This skill should be used when the user asks to "make it a page", "turn BUSINESS.md into HTML", "share it with the team" or wants a report or page from BUSINESS.md. It turns BUSINESS.md into one designed HTML page to read and share, with no network calls.
 ---
 
 # Business page

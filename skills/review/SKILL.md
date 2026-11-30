@@ -1,7 +1,7 @@
 ---
 name: review
 description: >
-  Review: runs business, goals, metrics, roles, ask-less and lessons in order, reads across BUSINESS.md, and ends with one page of the top five changes and every open question. Use for a first full setup, a monthly check, or when someone pastes "Your decisions, answers" back. Trigger on: "set up my business for agents", "review my business", "where am I the bottleneck", "here are my answers".
+  This skill should be used when the user asks to "set up my business for agents", "review my business", "where am I the bottleneck" or pastes "here are my answers" or "Your decisions, answers" back, for a first full setup or a monthly check. It runs business, goals, metrics, roles, ask-less and lessons in order, reads across BUSINESS.md, and ends with one page of the top five changes and every open question.
 ---
 
 # Review
@@ -12,9 +12,9 @@ You write every section of BUSINESS.md as a draft, then `.business/decide.html`:
 
 ## Before you start
 
-Read BUSINESS.md and say which sections are already written. If the business plans in a tool you can read (a project board, a tracker, shared docs), read it first, read-only: goals and numbers, settled decisions, open questions, reports. Say what you read and what you couldn't. Each skill updates its own section; it doesn't start over.
+Read BUSINESS.md and say which sections are already written. If the business plans in a tool the agent can read (a project board, a tracker, shared docs), read it first, read-only: goals and numbers, settled decisions, open questions, reports. Say what you read and what you couldn't. Each skill updates its own section; it doesn't start over.
 
-`<skills folder>` is the folder that holds this skill's folder.
+`<skills folder>` is the folder that holds this skill's folder (`${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code).
 
 Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
 
@@ -46,6 +46,9 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
 1. **Run each skill in its own subagent,** in this order: `business`, `goals`, `metrics`, `roles`, `ask-less`, `lessons`. Roles comes before Ask Less because How we decide reads who decides from Who owns what. Each subagent follows its skill's steps: it writes its own section into BUSINESS.md and records its questions with `add_question.py`, then returns a two-line summary. Run them one at a time, so only one writes the file at once. If subagents aren't available, run the skills one after another in this session. Set `Status: draft, <who> to confirm` on each section.
    Done when every section is written or says `Not written yet.`, and each returned question is in Open questions and `.business/decisions.json`. Keep going on `unknown`.
 2. **Read across the sections.** Look for what repeats: the same gap in two sections, an answer in one that another asks about, a goal with no owner, a number with no goal, a rule nobody follows.
+   Then tidy where things come from. Citations live only in each section's `Sources:` line: no "(AGENTS.md)" or "(PASTED-ASKS.md p1, p2)" after a rule or bullet, no question numbers like p1 anywhere, and no notes about this run ("all 8 asks kept", "the repo has no remote"). A Sources line names people and documents plainly, five at most: "Jo; the billing export; our agent rules".
+   Then make each line easy: a bullet holds three things at most (split a list of seven into its own lines); the pace line says only what's needed and what the last two periods did; no notes about this run; and "test" rather than "sandbox", "settings" rather than "config", "change" rather than "commit".
+   Done when `lint_plan.py` reports no citations, question numbers, long lists, pace sums or run notes.
 3. **Pick the top five changes.** One line each, plain words, starting with a verb, each tied to a focus. The one that unblocks the most comes first. Set each focus's Next move to its most important change. Moves only: an answer or a choice stays an open question. All five go on the page.
 4. **Settle the questions.**
    - Two questions are duplicates when answering one answers the other. Keep one and list both skills in `skill`.
@@ -71,7 +74,7 @@ No section of its own. The skills write the sections; Review sets the Next moves
 Strong change (Tidewater):
 
 ```
-2. **Measure the no-show rate for deposit clinics** (goal 2). Owner: nobody; Jo to choose. Done when: Metrics shows a first reading.
+2. **Measure the no-show rate for deposit clinics** (goal 2). Owner: Jo, until named. Done when: Metrics shows a first reading.
 ```
 
 Weak: `Improve communication with your agents.` No section, no line, nothing anyone can act on.

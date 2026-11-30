@@ -1,7 +1,7 @@
 ---
 name: roles
 description: >
-  Who owns what: one owner, person or agent, for every outcome, read from how the work is really done; flags outcomes nobody owns. Use when ownership is unclear, people and agents pick up the same work, or before a hire. Trigger on: "who owns this", "who owns what", "job description", "what should my agent own".
+  This skill should be used when the user asks "who owns this", "who owns what", "write a job description" or "what should my agent own", when people and agents pick up the same work, or before a hire. It writes "Who owns what" in BUSINESS.md: one owner, person or agent, for every outcome, read from how the work is really done, and flags outcomes nobody owns.
 ---
 
 # Roles
@@ -12,7 +12,7 @@ It writes one section of `BUSINESS.md`, "Who owns what": a table of outcomes and
 
 ## Before you start
 
-Read `BUSINESS.md`, especially Goals: each goal is an outcome that needs an owner. If the file is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder), fill only your section, and mark the others `Not written yet.`
+Read `BUSINESS.md`, especially Goals: each goal is an outcome that needs an owner. If the file is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only your section, and mark the others `Not written yet.`
 
 Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
 
@@ -46,13 +46,13 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
 
 ## Steps
 
-1. **Read how work is done.** Goals, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, agent files (`.claude/agents/*.md`, `.codex/`), and git for the last 90 days. People: `git shortlog -sn --all --since="90 days ago"`. Agents show as `Co-Authored-By` trailers: `git log --all --since="90 days ago" --format=%b | grep -i co-authored-by`. No git history: say so. Done when you can list each source read and each not read.
+1. **Read how work is done.** Goals, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, agent files (`.claude/agents/*.md`, `.codex/`), and git for the last 90 days. People: `git shortlog -sn --all --since="90 days ago"`. Agents show as `Co-Authored-By` trailers: `git log --all --since="90 days ago" --format=%b | grep -i co-authored-by`. No git history: say so. Done when each source is listed as read or not read.
 2. **List outcomes.** An outcome is something that becomes true: "customers get an answer in a day", not "support". Take them from Goals, the written business, or the person; git is not a source of outcomes. Done when every outcome has a named source.
 3. **Find who owns each.** The person names an owner, or a file names who is responsible. Sources disagree: show both and ask.
 4. **Ask, with a suggestion.** One round, five questions at most, only for gaps, each with your answer, so the person can reply "yes", "yes except 3", or correct it. For example: "1. Who owns keeping clinics? Suggest: nobody yet. No file names one (Sam has the most commits, which isn't ownership)." On a team, ask the person who runs the business, and send a question about an outcome to its owner.
 5. **If the person isn't there,** record each question:
    `python3 <skills folder>/review/scripts/add_question.py BUSINESS.md --for <who> --skill <name> --question "..." --why "..." --option "<recommended>*" --option "..."`
-   It writes the Open questions line and `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business. Carry on with the rows you can source.
+   It writes the Open questions line and `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business. Carry on with the rows a source supports.
 6. **Write the section,** replacing only "Who owns what". Leave every other section as it was. Done when found outcomes = rows + outcomes left out.
 7. **Hiring, only when asked.** Read `references/hiring.md`.
 

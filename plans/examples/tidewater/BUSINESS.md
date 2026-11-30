@@ -46,9 +46,9 @@ How we know it's working. Checked 20 Nov 2026.
 
 | Number | Latest | Goal | How it's counted | If it moves, we |
 |---|---|---|---|---|
-| Active clinics | 43 (Oct), up from 39 | 60 by 28 Feb | Paid clinics at month end, `data/revenue_export.csv` | Fall behind pace: sales and trials before new features |
+| Active clinics | 43 (Oct), up from 39 | 60 by 28 Feb | Clinics paying at month end, from the billing export | Fall behind pace: sales and trials before new features |
 | No-show rate, deposit clinics | not measured yet | not set yet | No source yet | Judge whether deposits work |
-| Trial to paid | 3 of 12 (week of 9 Nov) | none | Paid that week over new trials that week, test signups left out, `data/weekly_signups.csv` | not set yet |
+| Trial to paid | 3 of 12 (week of 9 Nov) | none | Clinics that paid that week, out of that week's new trials; test signups left out | not set yet |
 
 Readings: Active clinics: Aug 34, Sep 39, Oct 43
 Readings: Trial to paid: 5 Oct 2 of 8, 12 Oct 1 of 8, 19 Oct 3 of 12, 26 Oct 2 of 12, 2 Nov 4 of 11, 9 Nov 3 of 12
@@ -65,7 +65,7 @@ Every outcome has one owner, a person or an agent.
 |---|---|---|
 | Clinics sign up and pay: sales, calls, pricing | Jo | Jo |
 | Booking-page copy | Jo | Jo, AGENTS.md |
-| Every PR is reviewed before merge | reviewer agent | .claude/agents/reviewer.md |
+| Every change is checked before it's merged | reviewer agent | our agent rules |
 | Features get built | nobody | Jo |
 | Clinics stay | nobody | Jo |
 | No-shows fall (focus 2) | Jo, until named | Jo |
@@ -78,7 +78,7 @@ Small, reversible calls are made by whoever holds the work. Big calls come to Jo
 
 **What anyone can do:**
 - We work on focus 1 before focus 2.
-- We add a test with any new code. The reviewer agent blocks a PR without one.
+- We add a test with any new code. The reviewer agent stops a change without one.
 
 **What comes to Jo first:**
 - Prices, and anything that moves money.
@@ -95,11 +95,11 @@ What we've decided, so nobody asks again.
 
 | Date | Decision | Why | Who | Source |
 |---|---|---|---|---|
-| 8 Nov 2026 | Deposits only on first visits, always refundable in one click | Refunds that need a phone call break the front desk | Jo | Jo; commits 3da9e84, 788e546 |
+| 8 Nov 2026 | Deposits only on first visits, always refundable in one click | Refunds that need a phone call break the front desk | Jo | Jo; the deposits change, 8 Nov |
 
 **What we learned, 6 to 20 Nov:**
 - Deposits went out, came back and went out again in four days. The front desk couldn't refund. Now: a change that moves money goes past Jo first.
-- Reminders went out on UTC time, not clinic time, and a hotfix followed. Now: we test the send time.
+- Reminders went out at the wrong time for clinics, and a quick fix followed. Now: we test the send time.
 - Neither change can be judged yet: we don't measure no-shows.
 
 Sources: git log, feedback/notes.md, Jo.
@@ -110,8 +110,10 @@ What we're still deciding, and who decides.
 
 - **For Jo:** who owns keeping clinics? Clinics that left went 1, 2, 3 from August to October.
 - **For Jo:** who owns focus 2, and where will the no-show rate come from?
-- **For Jo:** AGENTS.md says "Use pnpm" and "Run `npm test`". Which is right?
+- **For Jo:** our agent rules name two different test commands. Which is right?
 - **For Jo:** you said both exports are weekly. The billing export is monthly. Is that expected?
 - **For Jo:** may an agent merge once tests pass and the reviewer approves? We'd say yes, with no deploys.
 - **For Jo:** where do new clinics first hear about Tidewater?
 - **For Jo:** what timezone do the numbers use?
+
+Sources: Jo; the billing export; our agent rules.

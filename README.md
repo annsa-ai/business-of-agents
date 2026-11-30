@@ -70,6 +70,7 @@ run one on its own, or all of them together.
 | "who owns this?" | Roles | Every outcome has one owner, a person or an agent |
 | "my agents keep asking me things" | Ask Less | What anyone can do alone, and what comes to you first |
 | "let's do a retro" | Lessons | What we've decided, so nobody asks again |
+| "clean up our context" | Context cleanup | Which version of each fact is current, and every stale copy to fix |
 | "make it a page" | Business page | BUSINESS.md as one clean page to read and share |
 
 Each skill has a page in [docs/](docs/) that explains it in plain words, and
@@ -100,7 +101,10 @@ the safest option and keep going.
 - **What it reads:** your repo and files. With your yes, it also reads your
   agents' past Claude Code and Codex sessions saved on the computer it runs on.
   Cloud agents and Cursor don't leave sessions it can read, so paste a week of
-  your agents' questions instead. The skills send nothing anywhere
+  your agents' questions instead. Context cleanup, with your yes, also reads
+  folders you name (your agents' memory, a docs folder) and shared docs your
+  agent can reach, such as a drive or a wiki. It only reads them; it never
+  changes them. The skills send nothing anywhere
   themselves, apart from one `gh repo view` check to see whether your repo is
   public; your agent sends what it reads to its model, as it always does.
 - **What it changes:** it writes `BUSINESS.md` (and `BUSINESS-archive.md` when

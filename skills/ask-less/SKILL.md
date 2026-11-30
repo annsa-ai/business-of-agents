@@ -1,7 +1,7 @@
 ---
 name: ask-less
 description: >
-  Ask less: turns the questions agents keep bringing you into rules in "How we decide", from their instruction files, past sessions and your answers. Use when agents keep checking with you. Trigger on: "my agents keep asking me things", "stop asking me", "too many questions".
+  This skill should be used when the user says "my agents keep asking me things", "stop asking me", "too many questions" or "why do my agents keep checking with me". It turns the questions agents keep bringing the founder into rules in BUSINESS.md's "How we decide", read from agent instruction files, past agent sessions and the founder's answers.
 ---
 
 # Ask Less
@@ -12,7 +12,7 @@ It writes "How we decide" in BUSINESS.md, and adds rows to Decisions for answers
 
 ## Before you start
 
-Read BUSINESS.md. Who owns what says who decides each thing. If BUSINESS.md is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder), fill only this section, and mark the others `Not written yet.`
+Read BUSINESS.md. Who owns what says who decides each thing. If BUSINESS.md is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only this section, and mark the others `Not written yet.`
 
 Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
 
@@ -88,11 +88,12 @@ Sources: <files; sessions with dates; people>.
 - Twelve rules at most in the whole section.
 - Rules already written in the project's own rule files (AGENTS.md, CLAUDE.md, .cursor/rules) that protect money, customers or tests make the cut first, quoted with the file they live in, not reworded. Fill the rest with the ones that remove the most asks or guard what can't be undone.
 - Write every rule in the business's voice, starting "We": "We merge once the reviewer approves."
-- Keep the person's exact conditions ("never on a Friday", "unless it's payments"); a broader rule loses them.
+- Keep every condition the person gave, word for word: "once tests pass and the reviewer approves", "never on a Friday", "unless it's payments". Dropping one, or merging two rules into one, changes what an agent may do. Before you write the section, list each rule's conditions from its source and check every one is still in the line.
+- A rule that says what an agent may do alone never also appears as an Open question. If you're unsure it still holds, it stays a rule and the question asks only about the unsure part.
 - A rule that points to a file says what the agent needs from it, test values included ("the sandbox email in .env.example, sandbox+shop@example.invalid"), unless it's a real secret or a real customer's details.
 - With nothing to count, write only what's stated, and put each rule you'd suggest in Open questions.
 
-Done when: at most 12 rules, every rule starts "We", every rule cites a file or session.
+Done when: at most 12 rules, every rule starts "We", every rule cites a file or session, and every condition in its source is still in the rule.
 
 ## Examples
 

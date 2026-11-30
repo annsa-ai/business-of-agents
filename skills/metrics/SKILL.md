@@ -1,11 +1,7 @@
 ---
 name: metrics
 description: >
-  Metrics: five numbers at most, each with how it's counted, a command that
-  refreshes it and the decision behind it. Use when you can't say how the
-  business is doing, or agents report numbers nobody can trace. Trigger on:
-  "how are we doing", "what should I measure", "are we on track", "KPI
-  dashboard".
+  This skill should be used when the user asks "how are we doing", "what should I measure", "are we on track" or "set up a KPI dashboard", or when agents report numbers nobody can trace. It writes five numbers at most to BUSINESS.md's "Metrics", each with how it's counted, a command that refreshes it and the decision behind it.
 ---
 
 # Metrics
@@ -20,7 +16,7 @@ table where every row says how it's counted and how to refresh it.
 
 Read `BUSINESS.md`. Goals gives each goal's number; What we do says where the
 numbers live. If the file is missing, copy `<skills folder>/business/assets/BUSINESS.md`
-(`<skills folder>` is the folder that holds this skill's folder), fill only
+(`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only
 Metrics, and write `Not written yet.` in the other sections. If Goals isn't
 written, ask which one or two outcomes the person wants to win.
 
@@ -95,16 +91,18 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    business.
 5. **Write each definition** in "How it's counted": the event, the unit
    (people, accounts, dollars), the window, what's left out (test accounts,
-   refunds, bots), and the file or query. Two people should get the same
-   number. Done when each row says all five.
+   refunds, bots), and where it comes from, named plainly ("the billing
+   export"; the file name goes in the Sources line). Two people should get
+   the same number. Done when each row says all five.
 6. **Get each value by running something.** A read-only query the person
    allows, a CSV read with a script, or an API with a read-only key. Commands
    go in `scripts/metrics.sh` (or the repo's own scripts folder), and the table
    says in plain words how a number is counted. Use only tools every computer
    has (`sh`, `grep`, `awk`, `sed`, `python3`) or the repo's own commands, and
    run it once with `sh scripts/metrics.sh` in a plain terminal: your agent's
-   shell may have tools the person's doesn't. End the section with one line:
-   `To refresh: run scripts/metrics.sh`. Record the period covered and the
+   shell may have tools the person's doesn't. Name the script in the Sources
+   line ("Sources: the billing export, read by scripts/metrics.sh"), not in
+   its own line. Record the period covered and the
    source's last date. Done when every value was produced by a command or is
    `not measured yet`.
 7. **Cross-check each value** against a row count, an export total or, always
@@ -116,7 +114,10 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    --first` so it takes the first Open questions slot, and no adjustment to
    the numbers; in a public repo the line
    says "revenue doesn't fit the prices", with no figures. A match writes
-   nothing.
+   nothing. Either way the working stays out of BUSINESS.md: no sums, plan
+   counts or "x at $249" lines in any section. The question is one plain
+   sentence: "October's money in doesn't match our prices and client count.
+   Which is right?"
 8. **Check the pace.** For each target, say what's needed per period against
    what the last two periods did. If two sources count the same thing and
    disagree, add an Open question saying which you'd trust.
@@ -139,9 +140,7 @@ Readings: <name>: <period> <value>, <period> <value>, <period> <value>
 
 On pace for focus 1: <needed per period> against <what the last two periods did>.
 
-To refresh: run scripts/metrics.sh
-
-Sources: <files, queries, people>.
+Sources: <documents and people; the script that reads them, e.g. scripts/metrics.sh>.
 ```
 
 Keep every cell under 20 words. Add one `Readings:` line per number with up to
@@ -177,8 +176,8 @@ whether the repo looks public, and checks money if it is. Then:
 
 ## When to run it again
 
-Daily for health numbers, weekly for the rest. To refresh, run
-`scripts/metrics.sh`, update Latest and Readings, and set Checked. Repeat steps
+Daily for health numbers, weekly for the rest. To refresh, run the
+script named in the Metrics Sources line, update Latest and Readings, and set Checked. Repeat steps
 1 to 5 only when a definition changes. Rewrite the table when Goals changes.
 
 ## What to run next
