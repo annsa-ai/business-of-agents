@@ -1,7 +1,7 @@
 {
   "name": "business-of-agents",
   "version": "0.3.0",
-  "description": "Skills for running a business with AI agents. Each one reads your real data and writes one section of BUSINESS.md, the file every person and agent on the team reads first.",
+  "description": "The agent skills I use to give my business direction. The questions your agents bring you aren't about code: who is this for, what matters most, didn't we already decide this? These skills write the answers down once, in BUSINESS.md, which every person and agent reads first.",
   "author": {
     "name": "Annsa",
     "url": "https://annsa.ai"
@@ -19,7 +19,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "The Business of Agents",
-    "shortDescription": "Skills for running a business with AI agents. Each one reads your real data and writes one section of BUSINESS.md, the file every person and agent on the team reads first.",
+    "shortDescription": "The agent skills I use to give my business direction. The questions your agents bring you aren't about code: who is this for, what matters most, didn't we already decide this? These skills write the answers down once, in BUSINESS.md, which every person and agent reads first.",
     "developerName": "Annsa",
     "category": "Productivity",
     "websiteURL": "https://annsa.ai",
