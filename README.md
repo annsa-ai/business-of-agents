@@ -126,6 +126,25 @@ the safest option and keep going.
 - **Keep it private:** say "keep it off the repo" and it writes everything to a
   folder you choose instead, and changes nothing in your repo.
 
+## Privacy
+
+The Business of Agents is instructions for your agent. It has no server and
+sends nothing to Annsa.
+
+- **What it reads:** your repo and files, and, with your yes, your agents' past
+  sessions and folders you name.
+- **What it stores, on your own machine only:** BUSINESS.md and the working
+  files in `.business/`. Ask Less keeps the questions it finds in
+  `~/.ask-less/`, with emails, phone numbers and keys removed. Delete them any
+  time.
+- **What leaves your machine:** what your agent sends to its own model, as
+  always, and one optional `gh repo view` to GitHub to check whether your repo
+  is public.
+- Before saving BUSINESS.md, the agent does a privacy pass, and in a public
+  repo it keeps revenue, customer counts and personal details out.
+
+Annsa's own privacy policy: [annsa.ai/privacy](https://annsa.ai/privacy).
+
 ## Who's behind it
 
 The Business of Agents is built by Cat Williams-Treloar and the team at Annsa,
