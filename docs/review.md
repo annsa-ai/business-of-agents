@@ -49,7 +49,7 @@ other skills, as a draft.
    the rest by who decides, taken from Who owns what, and rank each person's by
    how much the answer unblocks.
 6. **Build the pages.** One decision page, grouped by person: each opens it,
-   clicks their answers, copies them and pastes them back. It stays local, and the
+   reads their questions and replies with their answers. It stays local, and the
    summary on top holds no revenue, prices or counts. A second page, from the `business-page` skill, turns BUSINESS.md
    into one clean page to read and share.
 7. **Apply the answers.** Each answer goes back to the section it came from.

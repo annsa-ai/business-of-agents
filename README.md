@@ -37,9 +37,9 @@ On an older Claude Code, use two lines instead:
 Then say: **"set up my business for agents"**.
 
 It reads what's there, then asks you a handful of questions on one page, each
-with a suggested answer you can accept with a click. A full run takes about
-ten minutes, most of it the agent reading; you answer at the end. You get BUSINESS.md, and a page like the
-one above to share with your team.
+with a suggested answer you can just accept. A full run takes about
+ten minutes, most of it the agent reading; you answer at the end. You get BUSINESS.md, and a page to share
+with your team.
 
 **No code?** Make an empty folder, open Claude Code in it, and say the same
 thing. It asks you instead of reading.
