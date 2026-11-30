@@ -20,7 +20,9 @@
     "agents.md",
     "business.md",
     "founders",
-    "teams"
+    "teams",
+    "context",
+    "documentation"
   ],
   "skills": "./skills/"
 }

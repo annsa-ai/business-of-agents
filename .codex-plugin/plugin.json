@@ -14,7 +14,9 @@
     "plans",
     "skills",
     "goals",
-    "business.md"
+    "business.md",
+    "context",
+    "documentation"
   ],
   "skills": "./skills/",
   "interface": {
