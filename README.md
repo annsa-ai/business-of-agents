@@ -18,10 +18,6 @@ reads it first.
 **AGENTS.md is how your agents work in the code. BUSINESS.md is how you and
 your agent team work in the business.**
 
-[![The top of a finished BUSINESS.md page for Tidewater, a made-up physio booking business: its top 3 business focus and what it does.](docs/business-page.png)](docs/business-page-full.png)
-
-*The top of a finished page for Tidewater, a made-up business. [See the whole page.](docs/business-page-full.png)*
-
 ## Start
 
 In Claude Code, add the skills:
