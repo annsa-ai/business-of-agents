@@ -31,8 +31,6 @@
       "Clean up our context"
     ],
     "longDescription": "The agent skills I use to give my business direction. The questions your agents bring you aren't about code: who is this for, what matters most, didn't we already decide this? These skills write the answers down once, in BUSINESS.md, which every person and agent reads first.\n\nSay \"set up my business for agents\" and it runs them all: what we do, your top 3 focus, the few numbers that matter, who owns what, what anyone can do alone and what comes to you first, and what you've decided. Or run one on its own. Context cleanup finds where your docs disagree and which version is current.\n\nInstructions only, with no code or server. It never reads your agents' chat history or memory, and keeps keys and personal details out of BUSINESS.md.",
-    "logo": "./.claude-plugin/icon.png",
-    "composerIcon": "./.claude-plugin/icon.png",
     "supportURL": "https://github.com/annsa-ai/business-of-agents/issues",
     "privacyPolicyURL": "https://github.com/annsa-ai/business-of-agents#privacy"
   }
