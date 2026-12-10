@@ -77,8 +77,8 @@ that.
 
 ## Or let your agent do it
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "clean up our context" or "which of these is right?"

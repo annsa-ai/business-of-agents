@@ -84,8 +84,8 @@ The `goals` skill reads your repo, issues and recent commits, asks three
 questions at most, drafts the focus for you to change, and writes only the Top 3
 Business Focus section.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "write my goals".

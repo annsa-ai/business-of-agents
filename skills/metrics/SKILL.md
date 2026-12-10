@@ -95,7 +95,8 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    "from the billing export"; the file name goes in the Sources line). Two people should get
    the same number. Done when each row says all five.
 6. **Get each value by running something.** A read-only query the person
-   allows, a CSV read with a script, or an API with a read-only key. Commands
+   allows, or a script that reads an export the person saved (a CSV or JSON
+   file). Never ask for or store a key, password or token. Commands
    go in `scripts/metrics.sh` (or the repo's own scripts folder), and the table
    says in plain words how a number is counted. Use only tools every computer
    has (`sh`, `grep`, `awk`, `sed`, `python3`) or the repo's own commands, and

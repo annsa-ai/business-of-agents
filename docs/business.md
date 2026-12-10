@@ -77,8 +77,8 @@ The `business` skill reads your repo first, asks only what it can't find (six
 questions at most, each with a suggested answer), marks where every line came from, and shows you the section
 before it writes. Other sections stay as they were.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "write my BUSINESS.md".

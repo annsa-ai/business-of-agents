@@ -103,8 +103,8 @@ definitions and your git history. It drafts the table for you to change and
 writes only the Who owns what section. Ask it for a hiring description and it
 writes one from the table.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "write who owns what".

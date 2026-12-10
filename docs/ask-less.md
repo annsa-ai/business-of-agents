@@ -94,8 +94,8 @@ them, and shows you the rules ranked by how many questions each would remove.
 It writes only the ones you pick. It never reads your agents' chat history or
 memory.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "find the questions I keep answering and write rules for them".

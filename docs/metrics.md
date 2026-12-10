@@ -89,8 +89,8 @@ The `metrics` skill reads your top 3 focus and your data, writes each definition
 runs read-only commands to get each value, and asks before it touches anything
 in production. It writes only the Metrics section.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "write the metrics for my business".

@@ -51,8 +51,8 @@ Gemini Gem, or your builder's knowledge or rules box. You get the file without
 the reading, metrics or pages.
 
 **Another agent?** Codex, Cursor and anything that reads
-[Agent Skills](https://agentskills.io): `npx skills add annsa-ai/business-of-agents`.
-Cursor users install this way too. This needs Node.js.
+[Agent Skills](https://agentskills.io): copy the `skills/` folder of this repo
+into your agent's skills folder. Cursor users install this way too.
 
 ## The skills
 

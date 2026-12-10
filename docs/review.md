@@ -84,8 +84,8 @@ For a first full setup, run it once and answer the page.
 The `review` skill runs the other skills, reads across them, and builds the
 page. It decides nothing for anyone.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "review my business".
