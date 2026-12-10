@@ -43,9 +43,10 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    the person or BUSINESS.md. A goal row with none says `not set yet`, plus an
    Open question. A health number with none is left out, unless the person
    named it: then it stays as `not set yet`.
-4. **Read-only, and ask before production.** Never insert, update, delete or
-   alter anything. Show the query and ask before it touches a production
-   database or a live billing account. Prefer a replica, staging, or a CSV.
+4. **Files only.** Read the repo and exports the person saved (a CSV or JSON
+   file). Never connect to a database, billing account or API yourself. If a
+   number lives there, give the person the query to run and use the result
+   they hand back. Never insert, update, delete or alter anything.
 5. **The person sets targets.** A target they state counts: write it as
    theirs, with the date. Otherwise write `not set yet`.
 6. **Their number beats the dashboard's.** Track the one they named, and put
@@ -94,9 +95,9 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    refunds, bots), and where it comes from, named plainly (for example,
    "from the billing export"; the file name goes in the Sources line). Two people should get
    the same number. Done when each row says all five.
-6. **Get each value by running something.** A read-only query the person
-   allows, or a script that reads an export the person saved (a CSV or JSON
-   file). Never ask for or store a key, password or token. Commands
+6. **Get each value by running something.** A script that reads an
+   export the person saved (a CSV or JSON file), or a result the person ran
+   and gave you. Never ask for or store a key, password or token. Commands
    go in `scripts/metrics.sh` (or the repo's own scripts folder), and the table
    says in plain words how a number is counted. Use only tools every computer
    has (`sh`, `grep`, `awk`, `sed`, `python3`) or the repo's own commands, and

@@ -46,7 +46,7 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    Which wins when they clash is open." and ask them in Open questions. Never
    pick for them.
 4. **`unknown` over a guess.** The number now comes only from data the person
-   gives or the agent can read (a database, analytics, a CSV, a log). Can't
+   gives or a file the agent can read (an export, a CSV, a log). Can't
    read it: write `unknown`. If a source doesn't say what it counts, give both
    readings and ask.
 5. **The person sets the targets.** Propose one with a reason, or write `not set
