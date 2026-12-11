@@ -56,6 +56,7 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
    - Rank within each person by what the answer unblocks; ties go to what can't be undone.
    - Keep seven in Open questions at most; the rest live only on the page. A money mismatch (revenue that doesn't fit the prices, two totals that disagree) stays in the first slot.
    - Each has one recommended option. With nothing to go on, recommend "Not sure yet: find out first".
+   - Add two setup questions last, for the person who runs the business, on the page only (not in Open questions): "Point your agents at BUSINESS.md?" (`multi`: AGENTS.md and each agent file that exists, plus "Not now"; recommend AGENTS.md and the files that exist), and, if `.business/asks.md` doesn't exist, the asks log offer from Ask Less, with the number of repeats it found (Yes, recommended, or No). Nothing changes in those files until the answers come back.
 
    Done when every question has an owner, a rank and one recommended option.
 5. **Build the pages.** Write `.business/decide.html` from every question in `.business/decisions.json`, settled and grouped, and `.business/business.html` from BUSINESS.md, as `<skills folder>/review/references/pages.md` says. Questions copied from BUSINESS.md by hand have no options yet: give each its options and one recommended. Rebuild the BUSINESS.md page after applying answers.

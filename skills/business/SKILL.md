@@ -93,7 +93,7 @@ that holds this skill's folder), fill only "What we do", and write
    - AGENTS.md (offer to create it if it's missing). Codex, Cursor and most agents read it.
    - CLAUDE.md, GEMINI.md and `.github/copilot-instructions.md`, only if they
      exist. Never create them.
-   In a Review run, ask once, in your closing reply. Add the line only to the
+   In a Review run, Review asks this on the decide page. Add the line only to the
    files the person says yes to; otherwise leave them as they are, and say the
    line is theirs to paste. Add `.business/` to .gitignore if missing. Done
    when the person has answered, or the question is in your reply.
