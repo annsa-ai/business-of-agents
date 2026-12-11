@@ -12,9 +12,9 @@ You read what happened and say what it shows, no more. A gap stays a gap: write 
 
 Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only this section, and mark the others `Not written yet.` Who owns what says who decides; Goals and Metrics say what a shipped change should have moved. Read AGENTS.md so you don't repeat a rule.
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
+Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
-You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist), the .gitignore line and `BUSINESS-archive.md`. Anything else that needs fixing goes in Open questions, not into the file.
+You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, the .gitignore line and `BUSINESS-archive.md`. Anything else that needs fixing goes in Open questions, not into the file.
 
 A private run: if the person says to keep it off the repo, write BUSINESS.md and `.business/` to a folder they name, outside the repo and any synced folder. Skip the agent-file and .gitignore lines, and say so at the top of the file.
 
@@ -45,7 +45,7 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
    - Git: `git log --since="14 days ago" --all --format="%h %cd %ad %s" --date=short` shows commit date, then author date. Say so when they differ. Unmerged branches count.
    - Find reverts (`--grep=^Revert`), hotfixes, and "fix" commits soon after a feature. Trace each to the commit it undoes ("before the window").
    - Read the diff of every revert and hotfix (`git show --stat <hash>`). If it doesn't do what its title says, write what the diff shows.
-   - PRs and review comments, if `gh` works; else "PRs not read".
+   - PRs and review comments, only with the person's yes and if `gh` works; else "PRs not read".
    - CI failures, incident notes, Metrics before and after each ship.
    - `.business/asks.md`, the questions agents logged. Never an agent's chat history or memory.
 
@@ -53,7 +53,7 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
 2. **Find the lessons.** Look for reverts, hotfixes, a feature followed by fixes, a check that failed twice, a slipped goal, an unwritten decision, and what went well. Keep the three that matter most.
 3. **Check whether it worked.** For each shipped change a goal depended on, compare the number before and after. Write `moved`, `did not move`, `too early` (and when to look again) or `not measured yet`. The word "caused" does not appear.
    Done when each shipped change has one of those four words.
-4. **Find decisions already made.** Look in PRs, issues, commit bodies and chat for "we'll do X" or "let's not do Y". A decision that contradicts an old row is a new row; say what it replaces. Keep rows Ask Less added as they are.
+4. **Find decisions already made.** Look in commit bodies, notes, and (with the person's yes) PRs and issues, for "we'll do X" or "let's not do Y". A decision that contradicts an old row is a new row; say what it replaces. Keep rows Ask Less added as they are.
 5. **Ask with a suggestion.** One numbered round of questions, each with the answer you'd pick, so the person can reply "yes", "yes except 3", or correct it. Send each to whoever decides, from Who owns what. Lessons they don't pick are dropped.
    If the person isn't there, record each question:
    add it as `<skills folder>/review/references/open-questions.md` says

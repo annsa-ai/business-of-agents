@@ -95,6 +95,6 @@ Then ask your agent: "write my lessons learned for the last two weeks".
 
 BUSINESS.md works for one repo. When agents across several tools need the same
 history, so none repeats a mistake or reopens a settled decision,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=lessons)
+[Annsa](https://annsa.ai/)
 keeps decisions, answers and what agents learned in one place, which every
 agent reads before it starts.

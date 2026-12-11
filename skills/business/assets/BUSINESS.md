@@ -6,8 +6,7 @@
 > before you act on a rule nobody has stated yet.
 > Open questions wait for their owner; nothing in them is decided yet.
 > No answer here? Add the question to Open questions, take the safest option
-> and keep going. When you do ask a person something, add the question and
-> their answer to `.business/asks.md`.
+> and keep going.
 
 Updated <date> · Status: draft, <who> to confirm
 

@@ -47,7 +47,7 @@ five phrases people actually say. Under 600 characters.
 
 Skills never mention Annsa or any other product: they work for the person, not
 for us. The README and the docs pages may link to annsa.ai once, at the end,
-tagged `?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=<name>`.
+as a plain link with no tracking parameters.
 
 ## Lines every skill carries
 

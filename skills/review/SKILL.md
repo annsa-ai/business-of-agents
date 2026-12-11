@@ -12,13 +12,13 @@ You write every section of BUSINESS.md as a draft, then `.business/decide.html`:
 
 ## Before you start
 
-Read BUSINESS.md and say which sections are already written. If the business plans in a tool the agent can read (a project board, a tracker, shared docs), read it first, read-only: goals and numbers, settled decisions, open questions, reports. Say what you read and what you couldn't. Each skill updates its own section; it doesn't start over.
+Read BUSINESS.md and say which sections are already written. If the business plans in a tool the agent can read (a project board, a tracker, shared docs), ask which ones to read; with a yes, read them first, read-only: goals and numbers, settled decisions, open questions, reports. Say what you read and what you couldn't. Each skill updates its own section; it doesn't start over.
 
 `<skills folder>` is the folder that holds this skill's folder (`${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code).
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
+Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
-You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist), the .gitignore line, `scripts/metrics.sh`, `BUSINESS-archive.md`, and a line an answer on the decide page tells you to fix. Anything else that needs fixing goes in Open questions, not into the file.
+You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, the .gitignore line, `scripts/metrics.sh`, `BUSINESS-archive.md`, and a line an answer on the decide page tells you to fix. Anything else that needs fixing goes in Open questions, not into the file.
 
 ## A private run
 

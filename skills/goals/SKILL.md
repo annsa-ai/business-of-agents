@@ -23,11 +23,11 @@ Read `BUSINESS.md`. If it's missing, copy `<skills folder>/business/assets/BUSIN
 Business Focus, and write `Not written yet.` in the others.
 
 Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it,
-add the lines from the Business skill's "Point agents at BUSINESS.md" step
-(`<skills folder>/business/SKILL.md`), and tell the person.
+offer the line from the Business skill's "Point agents at BUSINESS.md" step
+(`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
 You may write BUSINESS.md, `.business/`, 
-the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist), and the .gitignore line. Anything else that needs fixing goes in Open
+the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open
 questions, not into the file.
 
 A private run: if the person says to keep it off the repo, write BUSINESS.md and
@@ -71,8 +71,8 @@ the agent-file and .gitignore lines, and say so at the top of the file.
 
 1. **Read what's there.** Goals, numbers, deadlines and open work, each with
    its source: README, AGENTS.md, CLAUDE.md, ROADMAP and TODO files,
-   BUSINESS.md, open issues (`gh issue list`; if it fails, say "issues not
-   read"), and commit titles from the last 30 days on every branch
+   BUSINESS.md, open issues (`gh issue list`, only with the person's yes; otherwise
+   say "issues not read"), and commit titles from the last 30 days on every branch
    (`git log --all --since="30 days ago" --format="%h %cd %s" --date=short`).
    Group hundreds of items before counting. Done when each goal, number and
    deadline has a source, or is marked `unknown`.

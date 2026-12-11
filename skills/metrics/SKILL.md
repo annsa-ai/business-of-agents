@@ -21,11 +21,11 @@ Metrics, and write `Not written yet.` in the other sections. If Goals isn't
 written, ask which one or two outcomes the person wants to win.
 
 Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it,
-add the lines from the Business skill's "Point agents at BUSINESS.md" step
-(`<skills folder>/business/SKILL.md`), and tell the person.
+offer the line from the Business skill's "Point agents at BUSINESS.md" step
+(`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
 You may write BUSINESS.md, `.business/`, 
-the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist), the .gitignore line, and `scripts/metrics.sh`. Anything else that
+the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, the .gitignore line, and `scripts/metrics.sh`. Anything else that
 needs fixing goes in Open questions, not into the file.
 
 A private run: if the person says to keep it off the repo, write BUSINESS.md and
@@ -100,8 +100,9 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    and gave you. Never ask for or store a key, password or token. Commands
    go in `scripts/metrics.sh` (or the repo's own scripts folder), and the table
    says in plain words how a number is counted. Use only tools every computer
-   has (`sh`, `grep`, `awk`, `sed`, `python3`) or the repo's own commands, and
-   run it once with `sh scripts/metrics.sh` in a plain terminal: your agent's
+   has (`sh`, `grep`, `awk`, `sed`, `python3`), reading local files only: no network
+   commands (`curl`, `wget`, `gh`). Show the script and ask before you run it
+   once with `sh scripts/metrics.sh` in a plain terminal: your agent's
    shell may have tools the person's doesn't. Name the script in the Sources
    line ("Sources: the billing export, read by scripts/metrics.sh"), not in
    its own line. Record the period covered and the

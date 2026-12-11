@@ -90,5 +90,5 @@ tools at all: it gives you the link and the new text.
 
 Context cleanup finds the rot after it happens. When agents across several
 tools need one current answer before they act,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=context-cleanup)
+[Annsa](https://annsa.ai/)
 keeps decisions and answers in one place that every agent reads first.

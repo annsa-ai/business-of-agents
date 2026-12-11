@@ -4,11 +4,11 @@ Agents' repeated questions leave traces in the project. Read these, never an age
 
 ## The asks log: `.business/asks.md`
 
-Agents add a line here each time they have to ask a person something, as the note at the top of BUSINESS.md tells them:
+This log exists only if the person said yes to keeping it. Then agents add a line each time they have to ask a person something, as the note at the top of BUSINESS.md tells them:
 
 `- 2026-11-14 · <who was asked> · <the question> → <the answer, or "waiting">`
 
-Create the file with a one-line header if it's missing. It's in `.business/`, so it stays out of the repo. Count each topic: the same decision asked twice, in any words, is a repeat.
+Never create it without that yes. It's in `.business/`, so it stays out of the repo. Count each topic: the same decision asked twice, in any words, is a repeat.
 
 ## The project's history
 
@@ -26,12 +26,11 @@ Create the file with a one-line header if it's missing. It's in `.business/`, so
 |---|---|
 | GitHub pull request reviews | The same comment on different pull requests ("where's the test?") |
 | GitHub issues and discussions | A question asked in more than one issue |
-| Connected chat, email or tracker | The same question to the founder in different threads |
 
 These hold other people's words: read only, quote without names, and hide personal details.
 
 ## Always
 
-- Never read `~/.claude/projects/`, `~/.codex/sessions/` or any agent's memory folder.
+- Never read anything outside the project: no home folder, no `~/.claude/`, no `~/.codex/`, no agent's memory folder, chat or email.
 - Read only; change nothing in these sources.
 - Hide keys, passwords, emails and phone numbers before anything is written.

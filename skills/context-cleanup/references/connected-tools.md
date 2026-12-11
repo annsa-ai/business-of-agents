@@ -2,7 +2,7 @@
 
 Business facts live outside the repo too: a pricing doc in a shared drive, a
 positioning page in a wiki, principles in a docs tool, a decision in a shared
-folder. The scripts don't reach these. Your agent does, through whatever
+folder. With the person's yes, your agent reads these through whatever
 connector the person has linked (a drive, wiki or docs connector, or the
 tool's own app).
 
@@ -30,7 +30,7 @@ tool's own app).
 
 ## Without a connector
 
-Ask for an export and read it with `--extra <folder>`:
+Ask for an export, and read that folder:
 
 - Most drives, wikis and docs tools can export a folder or workspace as
   Markdown or plain text. Ask the person to export the folders that hold

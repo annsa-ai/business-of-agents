@@ -87,15 +87,16 @@ that holds this skill's folder), fill only "What we do", and write
    business. Write the rest of the section with `unknown` where needed.
 5. **Write the section** in the shape below. Leave every other section as it
    was. Done when the section matches the shape and ends with `Sources:`.
-6. **Point agents at BUSINESS.md.** Add this line where it's missing:
-   `BUSINESS.md says who we sell to, our goals, who owns what and what you may decide alone. Read it before any task that touches customers, prices, priorities or a decision; on those, it wins over this file, and on code, this file wins.`
-   - AGENTS.md: always (create it if needed). Codex, Cursor and most agents read it.
-   - CLAUDE.md, only if it exists: the line, then `@BUSINESS.md` on its own
-     line, so Claude Code loads BUSINESS.md every session. Never create a CLAUDE.md.
-   - GEMINI.md and `.github/copilot-instructions.md`, only if they exist.
-   Add `.business/` to .gitignore if missing. Tell the person which files you
-   changed; deleting the lines undoes it. Done when AGENTS.md and every one of
-   those files that exists points at BUSINESS.md.
+6. **Offer to point agents at BUSINESS.md.** Agent files are the person's
+   own instructions, so ask first. Show this line and the files it would go in:
+   `BUSINESS.md says who we sell to, our goals, who owns what and what you may decide alone. Read it before any task that touches customers, prices, priorities or a decision.`
+   - AGENTS.md (offer to create it if it's missing). Codex, Cursor and most agents read it.
+   - CLAUDE.md, GEMINI.md and `.github/copilot-instructions.md`, only if they
+     exist. Never create them.
+   In a Review run, ask once, in your closing reply. Add the line only to the
+   files the person says yes to; otherwise leave them as they are, and say the
+   line is theirs to paste. Add `.business/` to .gitignore if missing. Done
+   when the person has answered, or the question is in your reply.
 
 ## A private run
 
@@ -104,7 +105,7 @@ to a folder they name, outside the repo and any synced folder. Skip the
 agent-file and .gitignore lines, and say so at the top of the file.
 
 You may write BUSINESS.md, `.business/`, 
-the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist), and the .gitignore line. Anything else that needs fixing goes in
+the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, and the .gitignore line. Anything else that needs fixing goes in
 Open questions, not into the file.
 
 ## The section it writes

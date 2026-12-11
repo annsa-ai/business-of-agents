@@ -49,7 +49,7 @@ different, and What we won't do.
    line.
 5. **Leave out what you don't know.** Write `unknown` rather than a guess
    your agents will treat as fact.
-6. **Point your agents at it.** Add a line to AGENTS.md (and to CLAUDE.md, with `@BUSINESS.md`, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
+6. **Point your agents at it.** Add a line to AGENTS.md (and to CLAUDE.md, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
 
 ## The template
 
@@ -87,6 +87,6 @@ Then ask your agent: "write my BUSINESS.md".
 
 BUSINESS.md works for one repo. When agents across several tools need the same
 context, and it should stay current as decisions are made,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=business)
+[Annsa](https://annsa.ai/)
 keeps it as one plan: each section becomes a page every agent reads
 before it starts.

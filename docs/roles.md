@@ -55,7 +55,7 @@ we decide".
 8. **Say how each role's work is checked.** If an agent does the work, it needs
    a check too.
 9. **Show it to each person.** Nobody gets a role they haven't agreed to.
-10. **Point your agents at it.** Add a line to AGENTS.md (and to CLAUDE.md, with `@BUSINESS.md`, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
+10. **Point your agents at it.** Add a line to AGENTS.md (and to CLAUDE.md, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
     Anything outside an agent's role, or anything in its "comes back to a
     person", goes to the person.
 
@@ -113,5 +113,5 @@ Then ask your agent: "write who owns what".
 
 BUSINESS.md works for one repo. When agents across several tools need to know
 their roles, and you want each person's way of working kept current,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=roles)
+[Annsa](https://annsa.ai/)
 keeps each agent's role, and how each person likes to work, in one place.
