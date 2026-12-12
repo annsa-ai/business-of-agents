@@ -7,7 +7,7 @@ Both are single HTML files in `.business/`, with all styles inline. They open fr
 - Put this as the first line inside `<head>`:
   `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">`
 - Escape every piece of text you take from BUSINESS.md or `.business/decisions.json` before it goes into the page: turn the ampersand, both angle brackets and both kinds of quote mark into their HTML entities. Customer quotes and lines from the repo can hold anything; written this way they show as text and never run.
-- Links only as plain secure web links taken from BUSINESS.md, escaped the same way. Never a script link.
+- A reference to another page only when BUSINESS.md gives it, as a plain secure one, escaped the same way, never one that runs a script.
 
 ## The BUSINESS.md page (`.business/business.html`)
 

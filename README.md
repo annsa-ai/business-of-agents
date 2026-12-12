@@ -20,18 +20,7 @@ your agent team work in the business.**
 
 ## Start
 
-In Claude Code, add the skills:
-
-```
-/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
-```
-
-On an older Claude Code, use two lines instead:
-
-```
-/plugin marketplace add annsa-ai/business-of-agents
-/plugin install business-of-agents-by-annsa
-```
+In Claude Code, add The Business of Agents from the Claude plugin directory.
 
 Then say: **"set up my business for agents"**.
 
@@ -50,9 +39,9 @@ where your tool keeps standing instructions: a Claude or ChatGPT Project, a
 Gemini Gem, or your builder's knowledge or rules box. You get the file without
 the reading, metrics or pages.
 
-**Another agent?** Codex, Cursor and anything that reads
-[Agent Skills](https://agentskills.io): copy the `skills/` folder of this repo
-into your agent's skills folder. Cursor users install this way too.
+**Another agent?** Codex, Cursor and anything that reads Agent Skills can use
+the `skills/` folder of this repo; add it the way your tool's own instructions
+say.
 
 ## The skills
 

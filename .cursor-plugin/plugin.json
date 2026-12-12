@@ -1,21 +1,17 @@
 {
   "name": "business-of-agents",
   "displayName": "The Business of Agents",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "The agent skills I use to give my business direction. The questions your agents bring you aren't about code: who is this for, what matters most, didn't we already decide this? These skills write the answers down once, in BUSINESS.md, which every person and agent reads first.",
   "author": {
-    "name": "Annsa",
-    "url": "https://annsa.ai"
+    "name": "Annsa"
   },
-  "homepage": "https://annsa.ai",
-  "repository": "https://github.com/annsa-ai/business-of-agents",
   "license": "MIT",
   "keywords": [
     "business",
     "plans",
     "skills",
     "goals",
-    "business.md",
     "context",
     "documentation"
   ],
