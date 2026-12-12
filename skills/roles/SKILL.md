@@ -12,13 +12,13 @@ It writes one section of `BUSINESS.md`, "Who owns what": a table of outcomes and
 
 ## Before you start
 
-Read `BUSINESS.md`, especially Goals: each goal is an outcome that needs an owner. If the file is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only your section, and mark the others `Not written yet.`
+Read `BUSINESS.md`, especially Goals: each goal is an outcome that needs an owner. If the file is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder), fill only your section, and mark the others `Not written yet.`
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
+Point agents at BUSINESS.md. **Agent rule files** are the instruction files coding agents read before they start: the shared one at the repo root that most agents read, and each tool's own rule file or rules folder. If the agent rule files don't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
 In a Review run, set `Status: draft, <who> to confirm`.
 
-You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open questions, not into the file.
+You may write BUSINESS.md, `.business/`, the BUSINESS.md line in the agent rule files once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open questions, not into the file.
 
 ## A private run
 
@@ -46,7 +46,7 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
 
 ## Steps
 
-1. **Read how work is done.** Goals, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, agent files (`.claude/agents/*.md`, `.codex/`), and git for the last 90 days. People: `git shortlog -sn --all --since="90 days ago"`. Agents show as `Co-Authored-By` trailers: `git log --all --since="90 days ago" --format=%b | grep -i co-authored-by`. No git history: say so. Done when each source is listed as read or not read.
+1. **Read how work is done.** Goals, the agent rule files, the files that define each agent, and git for the last 90 days. People: count commits per author over the last 90 days. Agents show as co-author lines in commit messages; count those too. No git history: say so. Done when each source is listed as read or not read.
 2. **List outcomes.** An outcome is something that becomes true: "customers get an answer in a day", not "support". Take them from Goals, the written business, or the person; git is not a source of outcomes. Done when every outcome has a named source.
 3. **Find who owns each.** The person names an owner, or a file names who is responsible. Sources disagree: show both and ask.
 4. **Ask, with a suggestion.** One round, five questions at most, only for gaps, each with your answer, so the person can reply "yes", "yes except 3", or correct it. For example: "1. Who owns keeping clinics? Suggest: nobody yet. No file names one (Sam has the most commits, which isn't ownership)." On a team, ask the person who runs the business, and send a question about an outcome to its owner.
@@ -74,7 +74,7 @@ Keep every cell under 20 words. On a team, name the one who answers, then who he
 
 Tidewater is a made-up clinic-booking business.
 
-Strong: `| Every PR is reviewed before merge | reviewer agent | .claude/agents/reviewer.md |`
+Strong: `| Every PR is reviewed before merge | reviewer agent | the reviewer agent's file |`
 
 Strong: `| Clinics stay | nobody | Jo |` An honest gap, with a source.
 

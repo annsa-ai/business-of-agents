@@ -34,7 +34,7 @@ that holds this skill's folder), fill only "What we do", and write
 4. **The person approves the section.** Show it, take corrections, then write
    it. In a Review run, set `Status: draft, <who> to confirm`; they confirm at
    the end.
-5. **No secrets:** no keys, passwords or personal data, and customer quotes
+5. **No secrets:** no secrets or personal data, and customer quotes
    carry no names. Say what to write instead: `unknown`, or leave it out.
 6. **Public repo** (`<skills folder>/review/references/checklist.md` says how to tell): revenue, customer counts and
    prices not on the public site read `private`. Prices already on the site
@@ -52,19 +52,19 @@ that holds this skill's folder), fill only "What we do", and write
 |---|---|
 | Take the home page's description of the customer | Prefer support emails, reviews and what the person said. |
 | Fill "What we won't do" with things that sound right | Write only what a source or the person said no to. |
-| Pick a side when AGENTS.md and the README disagree | Show both with sources and ask. |
+| Pick a side when an agent rule file and the README disagree | Show both with sources and ask. |
 
 ## Steps
 
 1. **One business.** If the repo serves more than one product, ask which, in
    one line. Default: the product this repo builds. Done when the one product
    is named.
-2. **Read before you ask.** The README, BUSINESS.md, AGENTS.md or CLAUDE.md,
+2. **Read before you ask.** The README, BUSINESS.md, the agent rule files,
    docs, pricing and feedback files, package metadata, and the home, pricing
    and about pages if they're in the repo or the person gives a URL. Note each
-   fact's source. If AGENTS.md or CLAUDE.md already describes the business
+   fact's source. If an agent rule file already describes the business
    (customers, prices, priorities), carry those facts into BUSINESS.md with
-   their source, and record a question: "AGENTS.md lines <n>-<m> also describe
+   their source, and record a question: "<file> lines <n>-<m> also describe
    the business. Move them into BUSINESS.md and keep the pointer?" with "Yes,
    move them*" recommended. Edit those files only after the yes. Done when
    every fact has a source or is marked `unknown`.
@@ -90,9 +90,9 @@ that holds this skill's folder), fill only "What we do", and write
 6. **Offer to point agents at BUSINESS.md.** Agent files are the person's
    own instructions, so ask first. Show this line and the files it would go in:
    `BUSINESS.md says who we sell to, our goals, who owns what and what you may decide alone. Read it before any task that touches customers, prices, priorities or a decision.`
-   - AGENTS.md (offer to create it if it's missing). Codex, Cursor and most agents read it.
-   - CLAUDE.md, GEMINI.md and `.github/copilot-instructions.md`, only if they
-     exist. Never create them.
+   - The shared agent rule file at the repo root, which most coding agents
+     read (offer to create it if it's missing).
+   - Each tool's own rule file, only if it exists. Never create one.
    In a Review run, Review asks this on the decide page. Add the line only to the
    files the person says yes to; otherwise leave them as they are, and say the
    line is theirs to paste. Add `.business/` to .gitignore if missing. Done
@@ -105,7 +105,7 @@ to a folder they name, outside the repo and any synced folder. Skip the
 agent-file and .gitignore lines, and say so at the top of the file.
 
 You may write BUSINESS.md, `.business/`, 
-the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, and the .gitignore line. Anything else that needs fixing goes in
+the BUSINESS.md line in the agent rule files once the person says yes, and the .gitignore line. Anything else that needs fixing goes in
 Open questions, not into the file.
 
 ## The section it writes

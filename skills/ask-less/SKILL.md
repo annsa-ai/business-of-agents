@@ -12,13 +12,13 @@ It writes "How we decide" in BUSINESS.md, and adds rows to Decisions for answers
 
 ## Before you start
 
-Read BUSINESS.md. Who owns what says who decides each thing. If BUSINESS.md is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only this section, and mark the others `Not written yet.`
+Read BUSINESS.md. Who owns what says who decides each thing. If BUSINESS.md is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder), fill only this section, and mark the others `Not written yet.`
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
+Point agents at BUSINESS.md. **Agent rule files** are the instruction files coding agents read before they start: the shared one at the repo root that most agents read, and each tool's own rule file or rules folder. If the agent rule files don't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
 In a Review run, set `Status: draft, <who> to confirm`.
 
-You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open questions, not into the file.
+You may write BUSINESS.md, `.business/`, the BUSINESS.md line in the agent rule files once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open questions, not into the file.
 
 ## A private run
 
@@ -39,16 +39,16 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
 
 | When tempted to | Do this |
 |---|---|
-| Write a new rule when one is in AGENTS.md, CLAUDE.md or a rules file | Use that rule, quote where it lives. |
+| Write a new rule when one is already in an agent rule file | Use that rule, quote where it lives. |
 | Read the next message as the answer every time | Count it as an answer when it clearly answers the question asked. |
 | Group by keyword and count | Read every ask in a group and move the strays. |
 
 ## Steps
 
-1. **Read what agents were already told.** In the project: AGENTS.md, CLAUDE.md, `.cursor/rules/`, `.github/copilot-instructions.md`, GEMINI.md. Keep every line that says what an agent may do alone, what it must ask first, or who decides. Note each line's file, and its date if the file gives one. Done when each kept line has a file.
+1. **Read what agents were already told.** In the project: every agent rule file. Keep every line that says what an agent may do alone, what it must ask first, or who decides. Note each line's file, and its date if the file gives one. Done when each kept line has a file.
 2. **Find the asks.** Two places, as `references/where-asks-hide.md` says:
    - **The log.** `.business/asks.md`, if the person chose to keep one: each question agents had to ask a person, and the answer. Read all of it.
-   - **The project's history.** Each rule added to an agent rule file (its `git log`), reverts and "fix again" commits, the same review comment on different pull requests, `TODO: ask` and "check with" comments, and notes or decision docs. With a yes: GitHub reviews and issues.
+   - **The project's history.** Each rule added to an agent rule file (its git history), reverts and "fix again" commits, the same review comment on different pull requests, `TODO: ask` and "check with" comments, and notes or decision docs. With a yes: GitHub reviews and issues.
    Hide keys, emails and phone numbers before you write anything down. No log yet and little history: say so, and that the next run will have more once agents log their questions. Done when every ask you found has a source and a date.
 3. **Drop what isn't an ask:** labels, headings, examples, questions the agent answered itself. Count what you dropped.
 4. **Repeats become rules.** The same decision asked two or more times, in any words, is a rule waiting to be written. Write it in one sentence, in the person's words where they gave them, and rank by asks removed.
@@ -85,11 +85,11 @@ Sources: <files, history and the asks log, with dates; people>.
 ### Rules for writing rules
 
 - Twelve rules at most in the whole section.
-- Rules already written in the project's own rule files (AGENTS.md, CLAUDE.md, .cursor/rules) that protect money, customers or tests make the cut first, quoted with the file they live in, not reworded. Fill the rest with the ones that remove the most asks or guard what can't be undone.
+- Rules already written in the project's own rule files (its agent rule files) that protect money, customers or tests make the cut first, quoted with the file they live in, not reworded. Fill the rest with the ones that remove the most asks or guard what can't be undone.
 - Write every rule in the business's voice, starting "We": "We merge once the reviewer approves."
 - Keep every condition the person gave, word for word: "once tests pass and the reviewer approves", "never on a Friday", "unless it's payments". Dropping one, or merging two rules into one, changes what an agent may do. Before you write the section, list each rule's conditions from its source and check every one is still in the line.
 - A rule that says what an agent may do alone never also appears as an Open question. If you're unsure it still holds, it stays a rule and the question asks only about the unsure part.
-- A rule that points to a file says what the agent needs from it, test values included ("the sandbox email in .env.example, sandbox+shop@example.invalid"), unless it's a real secret or a real customer's details.
+- A rule that points to a file says what the agent needs from it, test values included ("the sandbox email in the example config file"), unless it's a real secret or a real customer's details.
 - With nothing to count, write only what's stated, and put each rule you'd suggest in Open questions.
 
 Done when: at most 12 rules, every rule starts "We", every rule cites a source, and every condition in its source is still in the rule.

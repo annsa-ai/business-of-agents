@@ -6,8 +6,8 @@ Both are single HTML files in `.business/`, with all styles inline. They open fr
 - No `<script>` at all, no event attributes (`onclick` and the like), no forms, no iframes, and nothing loaded from the internet.
 - Put this as the first line inside `<head>`:
   `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">`
-- Escape every piece of text you take from BUSINESS.md or `.business/decisions.json` before it goes into the page: `&` becomes `&amp;`, `<` becomes `&lt;`, `>` becomes `&gt;`, `"` becomes `&quot;`, `'` becomes `&#39;`. Customer quotes and lines from the repo can hold anything; written this way they show as text and never run.
-- Links only as plain `https://` links taken from BUSINESS.md, escaped the same way. Never `javascript:`.
+- Escape every piece of text you take from BUSINESS.md or `.business/decisions.json` before it goes into the page: turn the ampersand, both angle brackets and both kinds of quote mark into their HTML entities. Customer quotes and lines from the repo can hold anything; written this way they show as text and never run.
+- Links only as plain secure web links taken from BUSINESS.md, escaped the same way. Never a script link.
 
 ## The BUSINESS.md page (`.business/business.html`)
 

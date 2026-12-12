@@ -18,11 +18,11 @@ You write `.business/conflicts.md`, lines in BUSINESS.md's Open questions, and, 
 
 ## Before you start
 
-Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code) fill the name and `Updated <today> · Status: draft, <owner> to confirm`, mark every section `Not written yet.`, and delete the placeholder line under Open questions. Its Decisions table is the strongest written source you have. Read AGENTS.md and any CLAUDE.md, GEMINI.md or Copilot's file if they exist: they hold rules and facts too.
+Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder) fill the name and `Updated <today> · Status: draft, <owner> to confirm`, mark every section `Not written yet.`, and delete the placeholder line under Open questions. Its Decisions table is the strongest written source you have. Read the agent rule files that exist: they hold rules and facts too.
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
+Point agents at BUSINESS.md. **Agent rule files** are the instruction files coding agents read before they start: the shared one at the repo root that most agents read, and each tool's own rule file or rules folder. If the agent rule files don't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
-You may write `.business/`, BUSINESS.md's Open questions, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes and the .gitignore line (add `.business/` to .gitignore if it's missing). Every other change, in the repo or in a connected tool, waits for the person's yes, file by file.
+You may write `.business/`, BUSINESS.md's Open questions, the BUSINESS.md line in the agent rule files once the person says yes and the .gitignore line (add `.business/` to .gitignore if it's missing). Every other change, in the repo or in a connected tool, waits for the person's yes, file by file.
 
 A private run: if the person says to keep it off the repo, write `.business/` to a folder they name, outside the repo and any synced folder, keep the working BUSINESS.md inside that folder (so no repo file changes), and change no file in the repo.
 

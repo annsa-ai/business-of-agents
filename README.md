@@ -3,7 +3,7 @@
 The agent skills I use to give my business direction. For anyone growing a
 business with AI agents.
 
-AGENTS.md, CLAUDE.md and your rules files tell agents how to work in the code.
+Your agents' rule files tell them how to work in the code.
 But the questions your agents bring you aren't about code. Who is this for?
 What matters most this quarter? Can I ship this, or does it come to you?
 Didn't we already decide this?
@@ -15,7 +15,7 @@ The Business of Agents writes the answers down once, in **BUSINESS.md**: your
 focus, your customers, your numbers, who decides what. Every person and agent
 reads it first.
 
-**AGENTS.md is how your agents work in the code. BUSINESS.md is how you and
+**Rule files are how your agents work in the code. BUSINESS.md is how you and
 your agent team work in the business.**
 
 ## Start
@@ -71,9 +71,8 @@ run one on its own, or all of them together.
 | "clean up our context" | Context cleanup | Which version of each fact is current, and every stale copy to fix |
 | "make it a page" | Business page | BUSINESS.md as one clean page to read and share |
 
-Each skill has a page in [docs/](docs/) that explains it in plain words, and
-[docs/how-business-md-works.md](docs/how-business-md-works.md) covers the rules
-every one follows.
+Each skill is explained in plain words at
+[annsa.ai/docs/business-of-agents](https://annsa.ai/docs/business-of-agents).
 See a finished one: [Tidewater's BUSINESS.md](plans/examples/tidewater/BUSINESS.md).
 The blank shape is [skills/business/assets/BUSINESS.md](skills/business/assets/BUSINESS.md).
 
@@ -96,28 +95,25 @@ the safest option and keep going.
 
 ## Good to know
 
-- **What it reads:** your repo, its history and files, including project rule
-  files like AGENTS.md and CLAUDE.md. It never reads anything outside the
-  project: no home folder, no chat history, past sessions, memory folders,
-  chat or email. It skips `.env`, key and settings files. Only with your yes:
-  GitHub pull requests, reviews and issues (through `gh`), a docs folder you
-  name, shared docs your agent can already reach (a drive, a wiki, a project
-  board), and your site's pages if you give a URL. It only reads them; it never
-  changes them.
-- **What it runs:** `git` commands that read history, and `grep` to search
-  files. Metrics may write `scripts/metrics.sh`, which reads exports you saved,
-  with no network commands; it shows you the script and asks before running it.
-  The skills are instructions only, with no code of their own, and never ask
-  for a key, password or token.
+- **What it reads:** your repo, its history and files, including your agents'
+  rule files. It never reads anything outside the project: no home folder, no
+  chat history, past sessions, memory, chat or email. It never opens files that
+  hold secrets or local settings. Only with your yes: GitHub pull requests,
+  reviews and issues, a docs folder you name, shared docs your agent can already
+  reach (a drive, a wiki, a project board), and your site's pages if you give a
+  web address. It only reads them; it never changes them.
+- **What it runs:** your agent reads git history and searches files. Metrics may
+  write a small script that reads exports you saved, with no network commands;
+  it shows you the script and asks before running it. The skills are
+  instructions only, with no code of their own, and never ask for a secret.
 - **What it changes:** it writes `BUSINESS.md` (and `BUSINESS-archive.md` when
   old decisions pile up), keeps its working files in `.business/`, and adds
-  `.business/` to .gitignore. It offers a line pointing agents at BUSINESS.md
-  for AGENTS.md (and CLAUDE.md, GEMINI.md or Copilot's instructions if you have
-  them), and adds it only where you say yes. Ask Less asks whether your agents
-  should note the questions they ask you in `.business/asks.md`; it starts only
-  if you say yes. To undo, delete BUSINESS.md, BUSINESS-archive.md, `.business/`
-  and `scripts/metrics.sh`, and the lines you said yes to. It changes no other
-  file without your yes.
+  `.business/` to .gitignore. It offers a line pointing your agents' rule files
+  at BUSINESS.md, and adds it only where you say yes. Ask Less asks whether your
+  agents should note the questions they ask you in `.business/asks.md`; it
+  starts only if you say yes. To undo, delete BUSINESS.md, BUSINESS-archive.md,
+  `.business/` and the metrics script, and the lines you said yes to. It changes
+  no other file without your yes.
 - **Keep it private:** say "keep it off the repo" and it writes everything to a
   folder you choose instead, and changes nothing in your repo.
 
@@ -128,9 +124,9 @@ no network calls of its own, and sends nothing to Annsa.
 
 - **What it reads:** your repo, its history and files. Only with your yes: GitHub
   pull requests, reviews and issues, folders you name, shared docs your agent
-  can already reach, and pages you give a URL for. Never anything outside the
-  project, never chat history, memory, chat or email, and never `.env`, key or
-  settings files.
+  can already reach, and pages you give a web address for. Never anything
+  outside the project, never chat history, memory, chat or email, and never
+  files that hold secrets or local settings.
 - **What it stores, on your own machine only:** BUSINESS.md and the working
   files in `.business/`. If you say yes, `.business/asks.md` holds the
   questions your agents asked you, with emails, phone numbers and keys removed.

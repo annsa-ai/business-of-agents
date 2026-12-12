@@ -1,6 +1,6 @@
 {
   "name": "business-of-agents-by-annsa",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "The agent skills I use to give my business direction. The questions your agents bring you aren't about code: who is this for, what matters most, didn't we already decide this? These skills write the answers down once, in BUSINESS.md, which every person and agent reads first.",
   "author": {
     "name": "Annsa",
@@ -17,7 +17,6 @@
     "plans",
     "skills",
     "goals",
-    "agents.md",
     "business.md",
     "founders",
     "teams",

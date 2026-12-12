@@ -19,15 +19,15 @@ make). One number says whether it's happening.
 ## Before you start
 
 Read `BUSINESS.md`. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md`
-(`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only Top 3
+(`<skills folder>` is the folder that holds this skill's folder), fill only Top 3
 Business Focus, and write `Not written yet.` in the others.
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it,
+Point agents at BUSINESS.md. **Agent rule files** are the instruction files coding agents read before they start: the shared one at the repo root that most agents read, and each tool's own rule file or rules folder. If the agent rule files don't point to it,
 offer the line from the Business skill's "Point agents at BUSINESS.md" step
 (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
 You may write BUSINESS.md, `.business/`, 
-the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open
+the BUSINESS.md line in the agent rule files once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open
 questions, not into the file.
 
 A private run: if the person says to keep it off the repo, write BUSINESS.md and
@@ -70,10 +70,10 @@ the agent-file and .gitignore lines, and say so at the top of the file.
 ## Steps
 
 1. **Read what's there.** Goals, numbers, deadlines and open work, each with
-   its source: README, AGENTS.md, CLAUDE.md, ROADMAP and TODO files,
-   BUSINESS.md, open issues (`gh issue list`, only with the person's yes; otherwise
+   its source: README, the agent rule files, ROADMAP and TODO files,
+   BUSINESS.md, open issues (only with the person's yes; otherwise
    say "issues not read"), and commit titles from the last 30 days on every branch
-   (`git log --all --since="30 days ago" --format="%h %cd %s" --date=short`).
+   (with their dates).
    Group hundreds of items before counting. Done when each goal, number and
    deadline has a source, or is marked `unknown`.
 2. **Ask, with a suggestion.** One round, three numbered questions, each with
