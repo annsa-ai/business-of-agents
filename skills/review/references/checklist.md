@@ -2,22 +2,21 @@
 
 Go through every line below before you save BUSINESS.md or say a section is done. A failure is fixed or the line is dropped, never softened.
 
-**The privacy pass comes first and is never skipped.** Do sections 1 to 3 item by item, every time, even for a one-line change. Then say in your reply, in one line, what you checked: "Privacy: repo is public (LICENSE); no keys, passwords, emails, phone numbers or names next to money; revenue and counts written as private." A run that can't show this line isn't done.
+**The privacy pass comes first and is never skipped.** Do sections 1 to 3 item by item, every time, even for a one-line change. Then say in your reply, in one line, what you checked: "Privacy: repo is public (LICENSE); no secrets, emails, phone numbers or names next to money; revenue and counts written as private." A run that can't show this line isn't done.
 
 ## 1. Is the repo public?
 
 - Look for a LICENSE or LICENCE file at the repo root: public.
-- Otherwise run `git remote -v`. No remote, or the file isn't in a git repo: private.
-- With a remote, ask the person. With their yes, `gh repo view --json visibility -q .visibility` says PUBLIC or PRIVATE, if `gh` is set up. Until you know, treat it as public.
+- Otherwise check whether the repo has a remote. No remote, or the file isn't in a git repo: private.
+- With a remote, ask the person whether the repo is public. Until you know, treat it as public.
 
 Say which it is, and why, before you check anything else.
 
 ## 2. Private details (always)
 
 None of these may appear anywhere in BUSINESS.md, public repo or not:
-- An API key or token (text like `sk_live_…`, `ghp_…`, `xoxb-…`, `AKIA…`, a long `eyJ…` string, "Bearer …").
-- A password, or a line like "password: …".
-- An email address, unless it's a test address at example.com, .invalid, .test or .example.
+- A secret: a long random string, often after a short service prefix, or a line that pairs a login name with its secret.
+- An email address, unless the repo itself marks it as a test address.
 - A phone number, unless it's an obvious test number such as +61 400 000 000.
 - A person's or company's name next to an amount of money ("Acme paid $4,000", "$900 owed by Jo").
 
@@ -45,10 +44,10 @@ In a public repo, the Price line is the only line that may hold an amount of mon
 
 - Sentences under 25 words. Bullets under 35 words. Table cells under 20 words.
 - "We", never "I" or "my", outside quotes.
-- No commands, file paths or file names outside a `Sources:` line (AGENTS.md, CLAUDE.md, README.md and BUSINESS.md may be named). No backticks in the text.
+- No commands, file paths or file names outside a `Sources:` line (agent rule files, the README and BUSINESS.md may be named). No backticks in the text.
 - No commit ids or other long hex codes in the text.
 - None of these words: hotfix, UTC, PR, diff, repo, config, sandbox, commit, README (outside Sources), playbook, round, foundation, hard rule, bet, north star, cohort, vanity, MRR, ARR, KPI, net new, "To refresh:". Say it plainly instead: "test", "settings", "change".
-- Citations only in Sources lines: no "(AGENTS.md)" or "(notes p1, p2)" after a rule, and no question numbers like p1 anywhere.
+- Citations only in Sources lines: no "(a file name)" or "(notes p1, p2)" after a rule, and no question numbers like p1 anywhere.
 - No notes about this run ("couldn't read", "in this session").
 - A bullet lists three things at most. Split a longer list into its own lines.
 - No sums or workings in the text ("14 at $249, 2 at $279…"). A money mismatch is one plain open question.

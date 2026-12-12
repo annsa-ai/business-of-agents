@@ -14,11 +14,11 @@ Never create it without that yes. It's in `.business/`, so it stays out of the r
 
 | Where | What a repeat looks like | How to read it |
 |---|---|---|
-| Agent rule files (AGENTS.md, CLAUDE.md, `.cursor/rules/`) | Each rule added is a question that got answered, often after it came up more than once | `git log -p -- AGENTS.md CLAUDE.md .cursor/rules` |
-| Commits | Reverts, "fix again", "as discussed", the same file fixed twice in a week | `git log --since="8 weeks ago" --format="%ad %s" --date=short` |
-| Code comments | `TODO: ask`, "check with", "not sure if" | `grep -rn -i "todo.*ask\|check with\|not sure if"` |
+| Agent rule files (the instruction files agents read before they start) | Each rule added is a question that got answered, often after it came up more than once | The git history of each agent rule file |
+| Commits | Reverts, "fix again", "as discussed", the same file fixed twice in a week | Commit titles and dates from the last 8 weeks |
+| Code comments | `TODO: ask`, "check with", "not sure if" | Search the code for those phrases |
 | Notes and decision docs | "Agreed", "decided", a FAQ, meeting notes | Read the folders the person names, or `docs/`, `notes/` |
-| BUSINESS.md history | An Open question that came back after being answered | `git log -p -- BUSINESS.md` |
+| BUSINESS.md history | An Open question that came back after being answered | BUSINESS.md's git history |
 
 ## With the person's yes
 
@@ -31,6 +31,6 @@ These hold other people's words: read only, quote without names, and hide person
 
 ## Always
 
-- Never read anything outside the project: no home folder, no `~/.claude/`, no `~/.codex/`, no agent's memory folder, chat or email.
+- Never read anything outside the project: no home folder, no agent tool's own folders, memory, chat or email.
 - Read only; change nothing in these sources.
-- Hide keys, passwords, emails and phone numbers before anything is written.
+- Hide secrets, emails and phone numbers before anything is written.

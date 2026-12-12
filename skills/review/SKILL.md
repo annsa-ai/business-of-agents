@@ -14,11 +14,11 @@ You write every section of BUSINESS.md as a draft, then `.business/decide.html`:
 
 Read BUSINESS.md and say which sections are already written. If the business plans in a tool the agent can read (a project board, a tracker, shared docs), ask which ones to read; with a yes, read them first, read-only: goals and numbers, settled decisions, open questions, reports. Say what you read and what you couldn't. Each skill updates its own section; it doesn't start over.
 
-`<skills folder>` is the folder that holds this skill's folder (`${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code).
+`<skills folder>` is the folder that holds this skill's folder.
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
+Point agents at BUSINESS.md. **Agent rule files** are the instruction files coding agents read before they start: the shared one at the repo root that most agents read, and each tool's own rule file or rules folder. If the agent rule files don't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
-You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, the .gitignore line, `scripts/metrics.sh`, `BUSINESS-archive.md`, and a line an answer on the decide page tells you to fix. Anything else that needs fixing goes in Open questions, not into the file.
+You may write BUSINESS.md, `.business/`, the BUSINESS.md line in the agent rule files once the person says yes, the .gitignore line, `scripts/metrics.sh`, `BUSINESS-archive.md`, and a line an answer on the decide page tells you to fix. Anything else that needs fixing goes in Open questions, not into the file.
 
 ## A private run
 
@@ -43,10 +43,10 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
 
 ## Steps
 
-1. **Run each skill in its own subagent,** in this order: `business`, `goals`, `metrics`, `roles`, `ask-less`, `lessons`. Roles comes before Ask Less because How we decide reads who decides from Who owns what. Each subagent follows its skill's steps: it writes its own section into BUSINESS.md and adds its questions as `<skills folder>/review/references/open-questions.md` says, then returns a two-line summary. Run them one at a time, so only one writes the file at once. If subagents aren't available, run the skills one after another in this session. Set `Status: draft, <who> to confirm` on each section.
+1. **Run each skill in turn,** in this order: `business`, `goals`, `metrics`, `roles`, `ask-less`, `lessons`. Roles comes before Ask Less because How we decide reads who decides from Who owns what. Each skill follows its own steps: it writes its own section into BUSINESS.md and adds its questions as `<skills folder>/review/references/open-questions.md` says. After each, note a two-line summary for yourself, then start the next. Set `Status: draft, <who> to confirm` on each section.
    Done when every section is written or says `Not written yet.`, and each returned question is in Open questions and `.business/decisions.json`. Keep going on `unknown`.
 2. **Read across the sections.** Look for what repeats: the same gap in two sections, an answer in one that another asks about, a goal with no owner, a number with no goal, a rule nobody follows.
-   Then tidy where things come from. Citations live only in each section's `Sources:` line: no "(AGENTS.md)" or "(PASTED-ASKS.md p1, p2)" after a rule or bullet, no question numbers like p1 anywhere, and no notes about this run ("all 8 asks kept", "the repo has no remote"). A Sources line names people and documents plainly, five at most: "Jo; the billing export; our agent rules".
+   Then tidy where things come from. Citations live only in each section's `Sources:` line: no "(a file name)" or "(notes p1, p2)" after a rule or bullet, no question numbers like p1 anywhere, and no notes about this run ("all 8 asks kept", "the repo has no remote"). A Sources line names people and documents plainly, five at most: "Jo; the billing export; our agent rules".
    Then make each line easy: a bullet holds three things at most (split a list of seven into its own lines); the pace line says only what's needed and what the last two periods did; no notes about this run; and "test" rather than "sandbox", "settings" rather than "config", "change" rather than "commit".
    Done when the checklist finds no citations, question numbers, long lists, pace sums or run notes.
 3. **Pick the top five changes.** One line each, plain words, starting with a verb, each tied to a focus. The one that unblocks the most comes first. Set each focus's Next move to its most important change. Moves only: an answer or a choice stays an open question. All five go on the page.
@@ -56,7 +56,7 @@ If the person says to keep it off the repo, write BUSINESS.md and `.business/` t
    - Rank within each person by what the answer unblocks; ties go to what can't be undone.
    - Keep seven in Open questions at most; the rest live only on the page. A money mismatch (revenue that doesn't fit the prices, two totals that disagree) stays in the first slot.
    - Each has one recommended option. With nothing to go on, recommend "Not sure yet: find out first".
-   - Add two setup questions last, for the person who runs the business, on the page only (not in Open questions): "Point your agents at BUSINESS.md?" (`multi`: AGENTS.md and each agent file that exists, plus "Not now"; recommend AGENTS.md and the files that exist), and, if `.business/asks.md` doesn't exist, the asks log offer from Ask Less, with the number of repeats it found (Yes, recommended, or No). Nothing changes in those files until the answers come back.
+   - Add two setup questions last, for the person who runs the business, on the page only (not in Open questions): "Point your agents at BUSINESS.md?" (`multi`: the shared agent rule file and each tool rule file that exists, plus "Not now"; recommend all of them), and, if `.business/asks.md` doesn't exist, the asks log offer from Ask Less, with the number of repeats it found (Yes, recommended, or No). Nothing changes in those files until the answers come back.
 
    Done when every question has an owner, a rank and one recommended option.
 5. **Build the pages.** Write `.business/decide.html` from every question in `.business/decisions.json`, settled and grouped, and `.business/business.html` from BUSINESS.md, as `<skills folder>/review/references/pages.md` says. Questions copied from BUSINESS.md by hand have no options yet: give each its options and one recommended. Rebuild the BUSINESS.md page after applying answers.

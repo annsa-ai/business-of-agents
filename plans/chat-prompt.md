@@ -31,7 +31,7 @@ Then fill in the template below with my answers.
 - If I don't name a goal's type, pick the closest and say so in Open questions.
 - A goal or metric with no reading yet says `not measured yet`. Leave out
   Readings and pace lines unless I gave you numbers over time.
-- No passwords, keys, customer names or personal details.
+- No secrets, customer names or personal details.
 - Remove the `<!-- -->` notes from the template.
 - Show me the finished file in one code block.
 

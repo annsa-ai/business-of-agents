@@ -65,13 +65,13 @@ Every outcome has one owner, a person or an agent.
 | Outcome | Owner | Source |
 |---|---|---|
 | Clinics sign up and pay: sales, calls, pricing | Jo | Jo |
-| Booking-page copy | Jo | Jo, AGENTS.md |
+| Booking-page copy | Jo | Jo, the agent rules |
 | Every change is checked before it's merged | reviewer agent | our agent rules |
 | Features get built | nobody | Jo |
 | Clinics stay | nobody | Jo |
 | No-shows fall (focus 2) | Jo, until named | Jo |
 
-Sources: Jo, AGENTS.md, .claude/agents/reviewer.md.
+Sources: Jo, the agent rules, the reviewer agent's file.
 
 ## How we decide
 
@@ -88,7 +88,7 @@ Small, reversible calls are made by whoever holds the work. Big calls come to Jo
 
 When something's unclear, we ask one question, with the options and the one we'd pick, and keep going. Once it's decided, it goes in Decisions, so nobody asks again.
 
-Sources: AGENTS.md, .claude/agents/reviewer.md, Jo.
+Sources: the agent rules, the reviewer agent's file, Jo.
 
 ## Decisions
 
@@ -103,7 +103,7 @@ What we've decided, so nobody asks again.
 - Reminders went out at the wrong time for clinics, and a quick fix followed. Now: we test the send time.
 - Neither change can be judged yet: we don't measure no-shows.
 
-Sources: git log, feedback/notes.md, Jo.
+Sources: git history, feedback notes, Jo.
 
 ## Open questions
 

@@ -10,11 +10,11 @@ You read what happened and say what it shows, no more. A gap stays a gap: write 
 
 ## Before you start
 
-Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only this section, and mark the others `Not written yet.` Who owns what says who decides; Goals and Metrics say what a shipped change should have moved. Read AGENTS.md so you don't repeat a rule.
+Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder), fill only this section, and mark the others `Not written yet.` Who owns what says who decides; Goals and Metrics say what a shipped change should have moved. Read the agent rule files so you don't repeat a rule.
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
+Point agents at BUSINESS.md. **Agent rule files** are the instruction files coding agents read before they start: the shared one at the repo root that most agents read, and each tool's own rule file or rules folder. If the agent rule files don't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
-You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, the .gitignore line and `BUSINESS-archive.md`. Anything else that needs fixing goes in Open questions, not into the file.
+You may write BUSINESS.md, `.business/`, the BUSINESS.md line in the agent rule files once the person says yes, the .gitignore line and `BUSINESS-archive.md`. Anything else that needs fixing goes in Open questions, not into the file.
 
 A private run: if the person says to keep it off the repo, write BUSINESS.md and `.business/` to a folder they name, outside the repo and any synced folder. Skip the agent-file and .gitignore lines, and say so at the top of the file.
 
@@ -42,10 +42,10 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
 ## Steps
 
 1. **Read what happened.** Default: the last 14 days, as dates (`6 to 20 Nov 2026`). Say which sources you couldn't read.
-   - Git: `git log --since="14 days ago" --all --format="%h %cd %ad %s" --date=short` shows commit date, then author date. Say so when they differ. Unmerged branches count.
-   - Find reverts (`--grep=^Revert`), hotfixes, and "fix" commits soon after a feature. Trace each to the commit it undoes ("before the window").
-   - Read the diff of every revert and hotfix (`git show --stat <hash>`). If it doesn't do what its title says, write what the diff shows.
-   - PRs and review comments, only with the person's yes and if `gh` works; else "PRs not read".
+   - Git: every commit from the last 14 days on every branch, with its commit date and author date. Say so when they differ. Unmerged branches count.
+   - Find reverts, hotfixes, and "fix" commits soon after a feature. Trace each to the commit it undoes ("before the window").
+   - Read what every revert and hotfix changed. If it doesn't do what its title says, write what the diff shows.
+   - PRs and review comments, only with the person's yes and if you can reach them; else "PRs not read".
    - CI failures, incident notes, Metrics before and after each ship.
    - `.business/asks.md`, the questions agents logged. Never an agent's chat history or memory.
 
@@ -58,7 +58,7 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
    If the person isn't there, record each question:
    add it as `<skills folder>/review/references/open-questions.md` says
    That's the Open questions line plus its entry in `.business/decisions.json`. `<who>` comes from Who owns what; if nobody owns it, the person who runs the business.
-6. **Write the section,** replacing only "Decisions". Keep the older rows and add the new ones. Keep the 8 most recent decisions and 3 lessons; move older ones to `BUSINESS-archive.md`. Leave other sections alone. A lesson goes to Ask Less as a rule, not into AGENTS.md.
+6. **Write the section,** replacing only "Decisions". Keep the older rows and add the new ones. Keep the 8 most recent decisions and 3 lessons; move older ones to `BUSINESS-archive.md`. Leave other sections alone. A lesson goes to Ask Less as a rule, not into an agent rule file.
    Done when the section ends with a Sources line and no other section changed.
 
 ## The section it writes
@@ -73,7 +73,7 @@ A private run: if the person says to keep it off the repo, write BUSINESS.md and
 **What we learned, <period>:**
 - <what happened>. Now: <what we do differently>.
 
-Sources: <git log, PRs, files, people>.
+Sources: <git history, PRs, files, people>.
 ```
 
 ## Examples
