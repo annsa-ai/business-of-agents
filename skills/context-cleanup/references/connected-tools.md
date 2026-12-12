@@ -3,7 +3,7 @@
 Business facts live outside the repo too: a pricing doc in a shared drive, a
 positioning page in a wiki, principles in a docs tool, a decision in a shared
 folder. With the person's yes, your agent reads these through whatever
-connector the person has linked (a drive, wiki or docs connector, or the
+connector the person has connected (a drive, wiki or docs connector, or the
 tool's own app).
 
 ## With a connector
@@ -15,7 +15,7 @@ tool's own app).
 3. Save each to `.business/sources/<tool>/<title>.md`, starting with:
 
    ```
-   source: <the doc's link>
+   source: <the doc's title, and the tool it's in>
    modified: <last-edited date, YYYY-MM-DD>
    author: <who last edited it, or unknown>
    tool: <the tool's name, as the person calls it>
@@ -26,7 +26,7 @@ tool's own app).
    Read that header, so the doc's own date is used, not
    the day you copied it.
 4. Read only. You change nothing in a connected tool; stale copies there are
-   listed with their link and the new text, and the person changes them.
+   listed by title with the new text, and the person changes them.
 
 ## Without a connector
 

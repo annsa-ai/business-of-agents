@@ -61,7 +61,7 @@ that holds this skill's folder), fill only "What we do", and write
    is named.
 2. **Read before you ask.** The README, BUSINESS.md, the agent rule files,
    docs, pricing and feedback files, package metadata, and the home, pricing
-   and about pages if they're in the repo or the person gives a URL. Note each
+   and about pages if they're in the repo or the person points you to them. Note each
    fact's source. If an agent rule file already describes the business
    (customers, prices, priorities), carry those facts into BUSINESS.md with
    their source, and record a question: "<file> lines <n>-<m> also describe
@@ -116,7 +116,7 @@ Open questions, not into the file.
 <One line: what you make, for whom.>
 
 - **Company:** <name>
-- **Website & socials:** <links, or unknown>
+- **Website & socials:** <where to find them, or unknown>
 - **Ideal customer:** <who, as specifically as possible>
 - **Offer:** <what you sell>
 - **Price:** <plans and prices, or unknown>. Say if it's public (on the site); every other number in this file is internal.

@@ -33,7 +33,7 @@ Sources: <...>.
 <One line: what you make, for whom.>
 
 - **Company:** <name>
-- **Website & socials:** <links, or unknown>
+- **Website & socials:** <where to find them, or unknown>
 - **Ideal customer:** <who, as specifically as you can>
 - **Offer:** <what you sell>
 - **Price:** <plans and prices, or unknown>. Say if it's public. Every other number in this file is internal.
