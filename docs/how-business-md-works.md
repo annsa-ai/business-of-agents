@@ -42,14 +42,11 @@ what's true now; git keeps the history.
   `skills/business/assets/BUSINESS.md` and fills only its own section. Other sections say
   `Not written yet.`
 - Agents are pointed at it once, with this line:
-  `BUSINESS.md says who we sell to, our goals, who owns what and what you may decide alone. Read it before any task that touches customers, prices, priorities or a decision; on those, it wins over this file, and on code, this file wins.`
-  AGENTS.md always gets it (and is created if needed). CLAUDE.md gets it plus
-  `@BUSINESS.md` on its own line, but only if a CLAUDE.md already exists:
-  Claude Code reads CLAUDE.md instead of AGENTS.md when both exist, and the
-  `@` line loads BUSINESS.md every session. GEMINI.md and
-  `.github/copilot-instructions.md` get the line if they exist. No agent file
-  is created except AGENTS.md. The lines are easy to remove, so they don't
-  wait for a yes.
+  `BUSINESS.md says who we sell to, our goals, who owns what and what you may decide alone. Read it before any task that touches customers, prices, priorities or a decision.`
+  The skills offer it for AGENTS.md (and CLAUDE.md, GEMINI.md or
+  `.github/copilot-instructions.md` if they exist) and add it only where you
+  say yes. Agent files are your instructions, so nothing goes in them
+  without your yes.
 - Working files (the tally, the decision page, its data) go in `.business/`,
   which is added to `.gitignore`. BUSINESS.md itself is committed, so every
   person and agent on the team reads the same file.

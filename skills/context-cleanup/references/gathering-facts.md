@@ -2,7 +2,7 @@
 
 Do this by hand, topic by topic, and write what you find to `.business/facts.md`.
 
-1. **List the files.** Every text file in the repo (Markdown, text, HTML, JSON, YAML, CSV, and code that holds visible copy), hidden folders included (`.claude`, `.cursor`, agent notes), and `.business/sources/`. Skip `node_modules`, build output and `.git`. Say how many you read.
+1. **List the files.** Every text file in the repo (Markdown, text, HTML, JSON, YAML, CSV, and code that holds visible copy), hidden folders included (`.claude`, `.cursor`, agent notes), and `.business/sources/`. Skip `node_modules`, build output and `.git`. Never open secret or settings files: `.env*`, `*.pem`, `*.key`, anything named `secret`, `credential` or `token`, and `settings*.json`. Say how many you read.
 2. **Search each topic.** Use `grep -rn -i` with the words for each topic:
    - name: the business name and its spellings
    - tagline and positioning: "for ", "helps", "the only"

@@ -67,7 +67,7 @@ as "an agent starts measuring the no-show rate" for focus 2.
 ## The template
 
 Copy [skills/business/assets/BUSINESS.md](../skills/business/assets/BUSINESS.md) to the root of your repo, or let
-the review do it. Add a line to AGENTS.md (and to CLAUDE.md, with `@BUSINESS.md`, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
+the review do it. Add a line to AGENTS.md (and to CLAUDE.md, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
 
 ## When the answer isn't written down
 
@@ -84,8 +84,8 @@ For a first full setup, run it once and answer the page.
 The `review` skill runs the other skills, reads across them, and builds the
 page. It decides nothing for anyone.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "review my business".
@@ -94,5 +94,5 @@ Then ask your agent: "review my business".
 
 BUSINESS.md works for one repo. When agents across several tools need the same
 plan, and you want the answers kept current,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=review)
+[Annsa](https://annsa.ai/)
 keeps it in one place every agent reads.

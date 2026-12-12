@@ -14,11 +14,11 @@ It writes one section of `BUSINESS.md`, "Who owns what": a table of outcomes and
 
 Read `BUSINESS.md`, especially Goals: each goal is an outcome that needs an owner. If the file is missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code), fill only your section, and mark the others `Not written yet.`
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
+Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
 In a Review run, set `Status: draft, <who> to confirm`.
 
-You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist), and the .gitignore line. Anything else that needs fixing goes in Open questions, not into the file.
+You may write BUSINESS.md, `.business/`, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, and the .gitignore line. Anything else that needs fixing goes in Open questions, not into the file.
 
 ## A private run
 

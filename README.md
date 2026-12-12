@@ -51,8 +51,8 @@ Gemini Gem, or your builder's knowledge or rules box. You get the file without
 the reading, metrics or pages.
 
 **Another agent?** Codex, Cursor and anything that reads
-[Agent Skills](https://agentskills.io): `npx skills add annsa-ai/business-of-agents`.
-Cursor users install this way too. This needs Node.js.
+[Agent Skills](https://agentskills.io): copy the `skills/` folder of this repo
+into your agent's skills folder. Cursor users install this way too.
 
 ## The skills
 
@@ -96,56 +96,58 @@ the safest option and keep going.
 
 ## Good to know
 
-- **What it reads:** your repo, its history and files. It never reads your
-  agents' chat history or memory. Ask Less finds repeated questions in your
-  rule files, commits, reviews and notes, and in `.business/asks.md`, where
-  agents log what they ask you from now on. With your yes, it also reads GitHub
-  reviews and issues. Context cleanup, with your yes, also reads
-  folders you name (a docs folder) and shared docs your
-  agent can reach, such as a drive or a wiki. It only reads them; it never
-  changes them. The skills are instructions only, with no code of their own.
-  To check whether your repo is public, your agent may ask GitHub once
-  (`gh repo view`); otherwise nothing is sent anywhere, apart from what your
-  agent sends to its model, as it always does. Before it saves BUSINESS.md, it does a privacy pass and tells you
-  what it checked: no keys, passwords, emails, phone numbers or names next to
-  money, and revenue and customer counts kept out of a public repo.
+- **What it reads:** your repo, its history and files, including project rule
+  files like AGENTS.md and CLAUDE.md. It never reads anything outside the
+  project: no home folder, no chat history, past sessions, memory folders,
+  chat or email. It skips `.env`, key and settings files. Only with your yes:
+  GitHub pull requests, reviews and issues (through `gh`), a docs folder you
+  name, shared docs your agent can already reach (a drive, a wiki, a project
+  board), and your site's pages if you give a URL. It only reads them; it never
+  changes them.
+- **What it runs:** `git` commands that read history, and `grep` to search
+  files. Metrics may write `scripts/metrics.sh`, which reads exports you saved,
+  with no network commands; it shows you the script and asks before running it.
+  The skills are instructions only, with no code of their own, and never ask
+  for a key, password or token.
 - **What it changes:** it writes `BUSINESS.md` (and `BUSINESS-archive.md` when
-  old decisions pile up), adds a line pointing agents at it to AGENTS.md (and to CLAUDE.md, GEMINI.md
-  or Copilot's instructions if you have them; CLAUDE.md also gets
-  `@BUSINESS.md` so Claude Code loads it every session),
-  adds `.business/` to .gitignore for its working files, and may add
-  `scripts/metrics.sh` to refresh your numbers. To undo, delete BUSINESS.md, BUSINESS-archive.md, `.business/` and
-  `scripts/metrics.sh`, then remove the added lines from those agent files and the
-  one line from .gitignore.
-  It changes no other file without your yes.
+  old decisions pile up), keeps its working files in `.business/`, and adds
+  `.business/` to .gitignore. It offers a line pointing agents at BUSINESS.md
+  for AGENTS.md (and CLAUDE.md, GEMINI.md or Copilot's instructions if you have
+  them), and adds it only where you say yes. Ask Less asks whether your agents
+  should note the questions they ask you in `.business/asks.md`; it starts only
+  if you say yes. To undo, delete BUSINESS.md, BUSINESS-archive.md, `.business/`
+  and `scripts/metrics.sh`, and the lines you said yes to. It changes no other
+  file without your yes.
 - **Keep it private:** say "keep it off the repo" and it writes everything to a
   folder you choose instead, and changes nothing in your repo.
 
 ## Privacy
 
-The Business of Agents is instructions for your agent. It has no server and
-sends nothing to Annsa.
+The Business of Agents is instructions for your agent. It has no server, makes
+no network calls of its own, and sends nothing to Annsa.
 
-- **What it reads:** your repo, its history and files, and, with your yes,
-  GitHub reviews and issues and folders you name. Never your agents' chat
-  history or memory.
+- **What it reads:** your repo, its history and files. Only with your yes: GitHub
+  pull requests, reviews and issues, folders you name, shared docs your agent
+  can already reach, and pages you give a URL for. Never anything outside the
+  project, never chat history, memory, chat or email, and never `.env`, key or
+  settings files.
 - **What it stores, on your own machine only:** BUSINESS.md and the working
-  files in `.business/`, including `.business/asks.md`, the questions your
-  agents log, with emails, phone numbers and keys removed. Delete them any
-  time.
+  files in `.business/`. If you say yes, `.business/asks.md` holds the
+  questions your agents asked you, with emails, phone numbers and keys removed.
+  Delete them any time.
 - **What leaves your machine:** what your agent sends to its own model, as
-  always, and one optional `gh repo view` to GitHub to check whether your repo
-  is public.
+  always. With your yes, read-only `gh` calls to GitHub about your own repo.
+  Nothing else.
 - Before saving BUSINESS.md, the agent does a privacy pass, and in a public
   repo it keeps revenue, customer counts and personal details out.
 
-Annsa's own privacy policy: [annsa.ai/privacy](https://annsa.ai/privacy?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=privacy).
+Annsa's own privacy policy: [annsa.ai/privacy](https://annsa.ai/privacy).
 
 ## Who's behind it
 
 The Business of Agents is built by Cat Williams-Treloar and the team at Annsa,
 the plan your AI agents work from:
-[annsa.ai](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=readme).
+[annsa.ai](https://annsa.ai/).
 
 ## License
 

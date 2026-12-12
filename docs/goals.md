@@ -61,7 +61,7 @@ Each focus is one of four types: Profit, Customer, People or Purpose.
 ## The template
 
 Copy [skills/business/assets/BUSINESS.md](../skills/business/assets/BUSINESS.md) to the root of your repo and
-fill in the "Top 3 Business Focus" section. Add a line to AGENTS.md (and to CLAUDE.md, with `@BUSINESS.md`, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file). The section tells agents to work focus 1 before focus 2.
+fill in the "Top 3 Business Focus" section. Add a line to AGENTS.md (and to CLAUDE.md, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file). The section tells agents to work focus 1 before focus 2.
 
 ## A worked example
 
@@ -84,8 +84,8 @@ The `goals` skill reads your repo, issues and recent commits, asks three
 questions at most, drafts the focus for you to change, and writes only the Top 3
 Business Focus section.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "write my goals".
@@ -94,5 +94,5 @@ Then ask your agent: "write my goals".
 
 BUSINESS.md works for one repo. When agents across several tools work from the
 same goals, and you want the ranking kept current from what customers say,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=goals)
+[Annsa](https://annsa.ai/)
 keeps your goals and the work under them in one plan every agent reads.

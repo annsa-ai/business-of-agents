@@ -20,9 +20,9 @@ You write `.business/conflicts.md`, lines in BUSINESS.md's Open questions, and, 
 
 Read BUSINESS.md. If it's missing, copy `<skills folder>/business/assets/BUSINESS.md` (`<skills folder>` is the folder that holds this skill's folder; `${CLAUDE_PLUGIN_ROOT}/skills` in Claude Code) fill the name and `Updated <today> · Status: draft, <owner> to confirm`, mark every section `Not written yet.`, and delete the placeholder line under Open questions. Its Decisions table is the strongest written source you have. Read AGENTS.md and any CLAUDE.md, GEMINI.md or Copilot's file if they exist: they hold rules and facts too.
 
-Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, add the lines from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`), and tell the person.
+Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it, offer the line from the Business skill's "Point agents at BUSINESS.md" step (`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
-You may write `.business/`, BUSINESS.md's Open questions, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) and the .gitignore line (add `.business/` to .gitignore if it's missing). Every other change, in the repo or in a connected tool, waits for the person's yes, file by file.
+You may write `.business/`, BUSINESS.md's Open questions, the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes and the .gitignore line (add `.business/` to .gitignore if it's missing). Every other change, in the repo or in a connected tool, waits for the person's yes, file by file.
 
 A private run: if the person says to keep it off the repo, write `.business/` to a folder they name, outside the repo and any synced folder, keep the working BUSINESS.md inside that folder (so no repo file changes), and change no file in the repo.
 
@@ -51,9 +51,7 @@ A private run: if the person says to keep it off the repo, write `.business/` to
 
 1. **Ask what to read.** Suggest: this repo, plus any folder of docs or principles they name, plus connected tools if the agent has them. One round, with a suggestion for each: "Read this repo? (yes) Also your docs folder at <path>? The <name> folder in your shared drive? Your wiki?" Done when you have a list of yeses.
 2. **Copy what lives in tools.** For each connected tool they said yes to (a drive, a wiki, a docs tool), use the agent's connector to read each relevant doc, and save its text to `.business/sources/<tool>/<title>.md` with a header, as `references/connected-tools.md` shows. No connector: ask for an export folder instead. Done when each yes has its copies or a note saying why not.
-3. **Gather.** Run, from the repo root:
-
-   Gather the facts by hand, as `<skills folder>/context-cleanup/references/gathering-facts.md` says.
+3. **Gather.** Gather the facts by hand, as `<skills folder>/context-cleanup/references/gathering-facts.md` says.
 
    That gives `.business/facts.md`: every line about the name, tagline, price, customer and decisions, by file, newest first. It reads `.business/sources/` too. If a topic comes back with hundreds of lines, do it again one topic at a time. Done when you have its counts.
 4. **Compare, topic by topic.** Name and spelling; brand (tagline, voice, words you use or ban); positioning (category, who it's for, what makes it different); offer and price; product copy and feature descriptions, including text hardcoded in components (a pricing card, a feature list, an empty state); launch dates and timelines; priorities and roadmap order; decisions and principles; who decides what. For each, put every version side by side with its source, date and who said it. Read beyond the script's lines where a topic needs it. Done when every topic says `agrees`, `conflict` or `not stated`.

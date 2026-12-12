@@ -21,11 +21,11 @@ Metrics, and write `Not written yet.` in the other sections. If Goals isn't
 written, ask which one or two outcomes the person wants to win.
 
 Point agents at BUSINESS.md: if AGENTS.md (or CLAUDE.md, GEMINI.md, Copilot's file) doesn't point to it,
-add the lines from the Business skill's "Point agents at BUSINESS.md" step
-(`<skills folder>/business/SKILL.md`), and tell the person.
+offer the line from the Business skill's "Point agents at BUSINESS.md" step
+(`<skills folder>/business/SKILL.md`). Add it only after the person says yes.
 
 You may write BUSINESS.md, `.business/`, 
-the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist), the .gitignore line, and `scripts/metrics.sh`. Anything else that
+the BUSINESS.md line in agent files (AGENTS.md, and CLAUDE.md, GEMINI.md or Copilot's file if they exist) once the person says yes, the .gitignore line, and `scripts/metrics.sh`. Anything else that
 needs fixing goes in Open questions, not into the file.
 
 A private run: if the person says to keep it off the repo, write BUSINESS.md and
@@ -43,9 +43,10 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    the person or BUSINESS.md. A goal row with none says `not set yet`, plus an
    Open question. A health number with none is left out, unless the person
    named it: then it stays as `not set yet`.
-4. **Read-only, and ask before production.** Never insert, update, delete or
-   alter anything. Show the query and ask before it touches a production
-   database or a live billing account. Prefer a replica, staging, or a CSV.
+4. **Files only.** Read the repo and exports the person saved (a CSV or JSON
+   file). Never connect to a database, billing account or API yourself. If a
+   number lives there, give the person the query to run and use the result
+   they hand back. Never insert, update, delete or alter anything.
 5. **The person sets targets.** A target they state counts: write it as
    theirs, with the date. Otherwise write `not set yet`.
 6. **Their number beats the dashboard's.** Track the one they named, and put
@@ -94,12 +95,14 @@ the agent-file and .gitignore lines, and say so at the top of the file.
    refunds, bots), and where it comes from, named plainly (for example,
    "from the billing export"; the file name goes in the Sources line). Two people should get
    the same number. Done when each row says all five.
-6. **Get each value by running something.** A read-only query the person
-   allows, a CSV read with a script, or an API with a read-only key. Commands
+6. **Get each value by running something.** A script that reads an
+   export the person saved (a CSV or JSON file), or a result the person ran
+   and gave you. Never ask for or store a key, password or token. Commands
    go in `scripts/metrics.sh` (or the repo's own scripts folder), and the table
    says in plain words how a number is counted. Use only tools every computer
-   has (`sh`, `grep`, `awk`, `sed`, `python3`) or the repo's own commands, and
-   run it once with `sh scripts/metrics.sh` in a plain terminal: your agent's
+   has (`sh`, `grep`, `awk`, `sed`, `python3`), reading local files only: no network
+   commands (`curl`, `wget`, `gh`). Show the script and ask before you run it
+   once with `sh scripts/metrics.sh` in a plain terminal: your agent's
    shell may have tools the person's doesn't. Name the script in the Sources
    line ("Sources: the billing export, read by scripts/metrics.sh"), not in
    its own line. Record the period covered and the

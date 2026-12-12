@@ -85,8 +85,8 @@ The `lessons` skill reads your git history, pull requests, focus and numbers,
 drafts the lessons and decisions for you to pick from, and writes only what you
 pick, in the Decisions section.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "write my lessons learned for the last two weeks".
@@ -95,6 +95,6 @@ Then ask your agent: "write my lessons learned for the last two weeks".
 
 BUSINESS.md works for one repo. When agents across several tools need the same
 history, so none repeats a mistake or reopens a settled decision,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=lessons)
+[Annsa](https://annsa.ai/)
 keeps decisions, answers and what agents learned in one place, which every
 agent reads before it starts.

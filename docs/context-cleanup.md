@@ -77,8 +77,8 @@ that.
 
 ## Or let your agent do it
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "clean up our context" or "which of these is right?"
@@ -90,5 +90,5 @@ tools at all: it gives you the link and the new text.
 
 Context cleanup finds the rot after it happens. When agents across several
 tools need one current answer before they act,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=context-cleanup)
+[Annsa](https://annsa.ai/)
 keeps decisions and answers in one place that every agent reads first.

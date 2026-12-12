@@ -6,8 +6,8 @@ description: >
 
 # Business page
 
-You turn BUSINESS.md into one designed page by running the script, so every
-team gets the same design and BUSINESS.md stays the source of truth.
+You turn BUSINESS.md into one designed page, following the same layout rules
+every time, so every team gets the same design and BUSINESS.md stays the source of truth.
 
 ## Steps
 

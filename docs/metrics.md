@@ -65,8 +65,8 @@ pace, and a Sources line with each source's last date. A number you want but can
 ## The template
 
 Copy [skills/business/assets/BUSINESS.md](../skills/business/assets/BUSINESS.md) to the root of your repo and
-fill in the "Metrics" section. Add a line to AGENTS.md (and to CLAUDE.md, with `@BUSINESS.md`, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file). To update the numbers, an agent runs `scripts/metrics.sh`,
-read-only, and asks before touching production. It never estimates a number.
+fill in the "Metrics" section. Add a line to AGENTS.md (and to CLAUDE.md, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file). To update the numbers, an agent shows you `scripts/metrics.sh`
+and runs it with your yes. It reads exports you saved and never connects to production. It never estimates a number.
 
 ## A worked example
 
@@ -89,8 +89,8 @@ The `metrics` skill reads your top 3 focus and your data, writes each definition
 runs read-only commands to get each value, and asks before it touches anything
 in production. It writes only the Metrics section.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "write the metrics for my business".
@@ -99,5 +99,5 @@ Then ask your agent: "write the metrics for my business".
 
 BUSINESS.md works for one repo. When agents across several tools need the same
 numbers, and you want each goal to carry its number next to its work,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=metrics)
+[Annsa](https://annsa.ai/)
 keeps the metric on the goal itself, and the numbers sit where every agent reads them.

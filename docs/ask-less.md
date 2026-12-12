@@ -59,7 +59,7 @@ comes to a named person first. Twelve rules at most.
 ## The template
 
 Copy [skills/business/assets/BUSINESS.md](../skills/business/assets/BUSINESS.md) to the root of your repo and
-fill in the "How we decide" section. Add a line to AGENTS.md (and to CLAUDE.md, with `@BUSINESS.md`, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
+fill in the "How we decide" section. Add a line to AGENTS.md (and to CLAUDE.md, if you use Claude Code) pointing agents at BUSINESS.md; see [how BUSINESS.md works](how-business-md-works.md#one-file).
 
 ## A starter set of rules
 
@@ -88,14 +88,14 @@ with what it found, then keeps going. You answer them all in one sitting.
 The `ask-less` skill finds the questions that keep coming back in your
 project's own history: rules added to your agent files, reverts, the same
 review comment on different pull requests, "TODO: ask" comments and notes.
-From then on, your agents log each question they ask you in
-`.business/asks.md`, so every run has fresh evidence. It counts them, sorts
+If you say yes, your agents then note each question they ask you in
+`.business/asks.md`, on your machine only, so every run has fresh evidence. It counts them, sorts
 them, and shows you the rules ranked by how many questions each would remove.
 It writes only the ones you pick. It never reads your agents' chat history or
 memory.
 
-```bash
-npx skills add annsa-ai/business-of-agents
+```
+/plugin install business-of-agents-by-annsa --marketplace annsa-ai/business-of-agents
 ```
 
 Then ask your agent: "find the questions I keep answering and write rules for them".
@@ -104,5 +104,5 @@ Then ask your agent: "find the questions I keep answering and write rules for th
 
 BUSINESS.md works for one repo. When agents across several tools need the same
 rules, and you want to see which rules fire and which get undone,
-[Annsa](https://annsa.ai/?utm_campaign=business-of-agents&utm_medium=tool&utm_source=github&utm_content=ask-less)
+[Annsa](https://annsa.ai/)
 keeps them as rules every agent reads before it starts.

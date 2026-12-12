@@ -8,7 +8,7 @@ Go through every line below before you save BUSINESS.md or say a section is done
 
 - Look for a LICENSE or LICENCE file at the repo root: public.
 - Otherwise run `git remote -v`. No remote, or the file isn't in a git repo: private.
-- With a remote, `gh repo view --json visibility -q .visibility` says PUBLIC or PRIVATE, if `gh` is set up. If you can't tell, treat it as public.
+- With a remote, ask the person. With their yes, `gh repo view --json visibility -q .visibility` says PUBLIC or PRIVATE, if `gh` is set up. Until you know, treat it as public.
 
 Say which it is, and why, before you check anything else.
 
